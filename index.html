@@ -263,7 +263,7 @@
     </div>
   </header>
 
-  <audio id="bgMusic" src="./YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" loop preload="auto"></audio>
 
   <!-- Main Content -->
   <main class="relative z-10 flex-1 flex flex-col w-full">
@@ -1987,14 +1987,37 @@
     let isPlaying = false;
     let hasCustomMusic = true;
     let customMusicObjectUrl = null;
-    const DEFAULT_BGM_SRC = './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3';
+    const BGM_CANDIDATES = [
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3',
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k%20.mp3',
+      './bgm.mp3'
+    ];
+    let bgmCandidateIdx = 0;
+
+    function applyAudioSrc(src) {
+      if (!src) return;
+      bgMusicEl.src = src;
+      bgMusicEl.load();
+    }
+
+    bgMusicEl.addEventListener('error', () => {
+      if (bgMusicEl.src && bgMusicEl.src.startsWith('blob:')) return;
+      bgmCandidateIdx += 1;
+      if (bgmCandidateIdx < BGM_CANDIDATES.length) {
+        applyAudioSrc(BGM_CANDIDATES[bgmCandidateIdx]);
+      } else {
+        isPlaying = false;
+        updateAudioIcons();
+      }
+    });
 
     async function loadSavedBgMusic() {
+      bgmCandidateIdx = 0;
       if (sharedConfig.musicUrl) {
-        bgMusicEl.src = sharedConfig.musicUrl;
+        applyAudioSrc(sharedConfig.musicUrl);
         hasCustomMusic = true;
       } else {
-        bgMusicEl.src = DEFAULT_BGM_SRC;
+        applyAudioSrc(BGM_CANDIDATES[0]);
         hasCustomMusic = true;
       }
       try {
@@ -2008,7 +2031,7 @@
         if (record && record.mediaBlob && !sharedConfig.musicUrl) {
           if (customMusicObjectUrl) URL.revokeObjectURL(customMusicObjectUrl);
           customMusicObjectUrl = URL.createObjectURL(record.mediaBlob);
-          bgMusicEl.src = customMusicObjectUrl;
+          applyAudioSrc(customMusicObjectUrl);
           hasCustomMusic = true;
         }
       } catch {}
@@ -2049,10 +2072,12 @@
       }).catch(() => {
         isPlaying = false;
         updateAudioIcons();
+        showToast('Chưa tìm thấy file nhạc .mp3 cùng thư mục index.html');
       });
     }
 
     function stopAmbientAudio() {
+      if (!bgMusicEl) return;
       bgMusicEl.pause();
       isPlaying = false;
       updateAudioIcons();
@@ -2073,16 +2098,33 @@
       document.querySelectorAll('.wave-off').forEach((el) => el.classList.toggle('hidden', isPlaying));
     }
 
+    if (bgMusicEl) {
+      bgMusicEl.addEventListener('play', () => {
+        isPlaying = true;
+        updateAudioIcons();
+      });
+      bgMusicEl.addEventListener('pause', () => {
+        isPlaying = false;
+        updateAudioIcons();
+      });
+      bgMusicEl.addEventListener('error', () => {
+        isPlaying = false;
+        updateAudioIcons();
+      });
+    }
+
     const audioToggleDesktop = document.getElementById('audioToggleDesktop');
     if (audioToggleDesktop) audioToggleDesktop.addEventListener('click', toggleAudio);
     const audioToggleMobile = document.getElementById('audioToggleMobile');
     if (audioToggleMobile) audioToggleMobile.addEventListener('click', toggleAudio);
 
-    window.addEventListener('pointerdown', () => {
-      if (!isPlaying && (sharedConfig.audioEnabled || (hasCustomMusic && bgMusicEl.src))) {
+    function unlockAudioOnce() {
+      if (!isPlaying && sharedConfig.audioEnabled !== false) {
         startAmbientAudio();
       }
-    }, { once: true });
+    }
+    window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+    window.addEventListener('keydown', unlockAudioOnce, { once: true });
 
     /*************************************************************************
      * 8. INIT
@@ -2096,6 +2138,7 @@
       loadData();
       applyLanguage();
       loadSavedBgMusic();
+      updateAudioIcons();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       requestAnimationFrame(render);
