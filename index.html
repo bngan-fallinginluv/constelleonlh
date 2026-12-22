@@ -231,7 +231,7 @@
     </div>
   </header>
 
-  <audio id="bgMusic" loop preload="auto"></audio>
+  <audio id="bgMusic" src="./YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3" loop preload="auto"></audio>
 
   <!-- Main Content -->
   <main class="relative z-10 flex-1 flex flex-col w-full">
@@ -1799,12 +1799,16 @@
     let masterGain = null;
     let isPlaying = false;
     let chimeTimer = null;
-    let hasCustomMusic = false;
+    let hasCustomMusic = true;
     let customMusicObjectUrl = null;
+    const DEFAULT_BGM_SRC = './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3';
 
     async function loadSavedBgMusic() {
       if (sharedConfig.musicUrl) {
         bgMusicEl.src = sharedConfig.musicUrl;
+        hasCustomMusic = true;
+      } else {
+        bgMusicEl.src = DEFAULT_BGM_SRC;
         hasCustomMusic = true;
       }
       try {
