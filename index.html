@@ -896,6 +896,7 @@
     let canvasH = 0;
     let dpr = 1;
     let bgStars = [];
+    let decoStars = [];
     let letterNodes = [];
     let letterSegments = [];
     let litStars = [];
@@ -963,88 +964,106 @@
           phase: Math.random() * Math.PI * 2
         });
       }
-    }
 
-    function buildWordNodes(word, boxX, boxY, boxW, boxH) {
-      const chars = word.split('');
-      const gapRatio = 0.34;
-      let totalUnits = 0;
-      chars.forEach((ch, idx) => {
-        const g = GLYPHS[ch];
-        if (!g) return;
-        totalUnits += g.w + (idx < chars.length - 1 ? gapRatio : 0);
-      });
-
-      const unitW = boxW / Math.max(totalUnits, 1);
-      let cursorX = boxX;
-
-      chars.forEach((ch, idx) => {
-        const g = GLYPHS[ch];
-        if (!g) return;
-        const gw = g.w * unitW;
-        const baseIndex = letterNodes.length;
-
-        g.nodes.forEach(([nx, ny]) => {
-          letterNodes.push({ x: cursorX + nx * gw, y: boxY + ny * boxH });
+      // Sao trang trí 4 cánh / phát sáng nhẹ (RIZER xanh & Thái Tử Phi hồng)
+      const decoCount = Math.min(44, Math.max(18, Math.floor((canvasW * canvasH) / 34000)));
+      decoStars = [];
+      const palette = ['#89CFF0', '#FFB6C1', '#E2F1FF'];
+      for (let i = 0; i < decoCount; i++) {
+        decoStars.push({
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
+          size: 2.3 + Math.random() * 3.6,
+          color: palette[i % palette.length],
+          alpha: 0.34 + Math.random() * 0.5,
+          speed: 0.0015 + Math.random() * 0.0025,
+          phase: Math.random() * Math.PI * 2,
+          parallax: 0.35 + Math.random() * 0.35
         });
-        g.segs.forEach(([a, b]) => {
-          letterSegments.push([baseIndex + a, baseIndex + b]);
-        });
-        cursorX += gw + gapRatio * unitW;
-      });
+      }
     }
 
     function buildConstellationLayout() {
       letterNodes = [];
       letterSegments = [];
 
-      const padX = Math.max(24, canvasW * 0.07);
-      const availW = Math.max(240, canvasW - padX * 2);
-      const isNarrow = canvasW < 640;
+      const isMobile = canvasW < 640;
+      const line1 = ['U', 'P', 'R', 'I', 'Z', 'E'];
+      const line2 = ['L', 'E', 'O', 'N'];
 
-      if (isNarrow) {
-        const lineH = Math.min(82, Math.max(54, canvasH * 0.14));
-        const totalH = lineH * 2 + 38;
-        const startY = Math.max(36, (canvasH - totalH) * 0.42);
-        buildWordNodes('UPRIZE', padX, startY, availW, lineH);
-        buildWordNodes('LEON', padX + availW * 0.12, startY + lineH + 38, availW * 0.76, lineH);
-      } else {
-        const lineH = Math.min(115, Math.max(72, canvasH * 0.22));
-        const startY = Math.max(48, (canvasH - lineH) * 0.44);
-        buildWordNodes('UPRIZE LEON', padX, startY, availW, lineH);
+      const baseScale = isMobile
+        ? Math.min(canvasW / 8.2, canvasH / 12.5)
+        : Math.min(canvasW / 12.8, canvasH / 8.4);
+      const scale = Math.max(24, Math.min(64, baseScale));
+      const letterGap = scale * 0.34;
+      const rowGap = scale * 1.95;
+
+      function addLine(chars, centerY) {
+        let totalW = 0;
+        chars.forEach((ch, idx) => {
+          totalW += (GLYPHS[ch]?.w || 0.65) * scale;
+          if (idx < chars.length - 1) totalW += letterGap;
+        });
+
+        let cursorX = (canvasW - totalW) / 2;
+        chars.forEach((ch, idx) => {
+          const g = GLYPHS[ch];
+          if (!g) return;
+          const baseIdx = letterNodes.length;
+          g.nodes.forEach(([nx, ny]) => {
+            letterNodes.push({
+              x: cursorX + nx * scale,
+              y: centerY + ny * scale,
+              char: ch
+            });
+          });
+          g.segs.forEach(([a, b]) => {
+            letterSegments.push([baseIdx + a, baseIdx + b]);
+          });
+          cursorX += g.w * scale + (idx < chars.length - 1 ? letterGap : 0);
+        });
       }
+
+      const blockH = scale + rowGap;
+      const topY = Math.max(58, (canvasH - blockH - scale) * 0.44);
+      addLine(line1, topY);
+      addLine(line2, topY + blockH);
 
       layoutLitStars();
     }
 
-    function seededUnit(seedStr, salt) {
-      let h = 2166136261;
-      const s = seedStr + '|' + salt;
-      for (let i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return ((h >>> 0) % 10000) / 10000;
-    }
-
     function layoutLitStars() {
       litStars = [];
+      if (!letterNodes.length) return;
+
       const nodeCount = letterNodes.length;
-
       for (let i = 0; i < wishes.length; i++) {
-        const w = wishes[i];
-        const phase = seededUnit(w.id, 'phase') * Math.PI * 2;
+        const wish = wishes[i];
+        const isLetter = i < nodeCount;
+        let x, y, nodeIndex = -1;
 
-        if (i < nodeCount) {
-          const node = letterNodes[i];
-          litStars.push({ wish: w, x: node.x, y: node.y, r: canvasW < 640 ? 4.4 : 5.2, isLetter: true, nodeIndex: i, phase });
+        if (isLetter) {
+          nodeIndex = i;
+          x = letterNodes[i].x;
+          y = letterNodes[i].y;
         } else {
-          const marginX = Math.max(28, canvasW * 0.05);
-          const marginY = 58;
-          const x = marginX + seededUnit(w.id, 'x') * Math.max(60, canvasW - marginX * 2);
-          const y = marginY + seededUnit(w.id, 'y') * Math.max(80, canvasH - marginY * 2 - 40);
-          litStars.push({ wish: w, x, y, r: 2.8 + seededUnit(w.id, 'r') * 1.9, isLetter: false, nodeIndex: -1, phase });
+          // Sao dư ra tỏa quanh chòm sao như tinh vân
+          const extraIdx = i - nodeCount;
+          const angle = extraIdx * 2.3999632;
+          const radius = 58 + (extraIdx % 7) * 28;
+          x = canvasW / 2 + Math.cos(angle) * Math.min(canvasW * 0.44, radius * 2.2);
+          y = canvasH / 2 + Math.sin(angle) * Math.min(canvasH * 0.38, radius * 1.4);
         }
+
+        litStars.push({
+          wish,
+          x,
+          y,
+          r: isLetter ? (canvasW < 640 ? 3.5 : 4.2) : 2.9,
+          isLetter,
+          nodeIndex,
+          phase: (i * 0.73) % (Math.PI * 2)
+        });
       }
     }
 
@@ -1086,6 +1105,11 @@
 
         ctx.clearRect(0, 0, canvasW, canvasH);
 
+        const litByNode = new Map();
+        for (let i = 0; i < litStars.length; i++) {
+          if (litStars[i].isLetter) litByNode.set(litStars[i].nodeIndex, litStars[i]);
+        }
+
         for (let i = 0; i < bgStars.length; i++) {
           const s = bgStars[i];
           const parallax = 0.25 + (s.r / 1.85) * 0.45;
@@ -1098,9 +1122,38 @@
           ctx.fill();
         }
 
-        const litByNode = new Map();
-        for (let i = 0; i < litStars.length; i++) {
-          if (litStars[i].isLetter) litByNode.set(litStars[i].nodeIndex, litStars[i]);
+        // Vẽ các ngôi sao trang trí 4 cánh màu trắng mờ
+        for (let i = 0; i < decoStars.length; i++) {
+          const d = decoStars[i];
+          const dx = (((d.x + camX * d.parallax) % canvasW) + canvasW) % canvasW;
+          const dy = (((d.y + camY * d.parallax) % canvasH) + canvasH) % canvasH;
+          const pulse = 0.55 + 0.45 * Math.sin(time * d.speed + d.phase);
+          const arm = d.size * (1.55 + pulse * 0.75);
+
+          ctx.save();
+          ctx.globalAlpha = d.alpha * pulse * 0.52;
+          const glow = ctx.createRadialGradient(dx, dy, 0.2, dx, dy, arm * 1.35);
+          glow.addColorStop(0, 'rgba(241, 247, 255, 0.9)');
+          glow.addColorStop(1, 'rgba(241, 247, 255, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(dx, dy, arm * 1.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+          ctx.lineWidth = 0.75;
+          ctx.beginPath();
+          ctx.moveTo(dx - arm, dy);
+          ctx.lineTo(dx + arm, dy);
+          ctx.moveTo(dx, dy - arm);
+          ctx.lineTo(dx, dy + arm);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.beginPath();
+          ctx.arc(dx, dy, d.size * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
 
         ctx.save();
@@ -1149,27 +1202,6 @@
           }
         }
         ctx.restore();
-
-        const extraStars = litStars.filter(s => !s.isLetter);
-        if (extraStars.length > 1) {
-          ctx.save();
-          ctx.lineWidth = 0.85;
-          for (let i = 0; i < extraStars.length; i++) {
-            const s1 = extraStars[i];
-            for (let j = i + 1; j < extraStars.length; j++) {
-              const s2 = extraStars[j];
-              const dist = Math.hypot(s1.x - s2.x, s1.y - s2.y);
-              if (dist < 110) {
-                ctx.beginPath();
-                ctx.moveTo(s1.x + camX, s1.y + camY);
-                ctx.lineTo(s2.x + camX, s2.y + camY);
-                ctx.strokeStyle = `rgba(210, 232, 255, ${((1 - dist / 110) * 0.22).toFixed(3)})`;
-                ctx.stroke();
-              }
-            }
-          }
-          ctx.restore();
-        }
 
         for (let i = 0; i < letterNodes.length; i++) {
           if (litByNode.has(i)) continue;
@@ -1376,6 +1408,12 @@
 
     window.__constelleonApplyRemoteWishes = (remoteWishes) => {
       if (!Array.isArray(remoteWishes)) return;
+      // Nếu Firestore trả về mảng rỗng khi đang có sao cục bộ, giữ tạm bản cục bộ để tránh nháy mất sao
+      if (remoteWishes.length === 0 && wishes.length > 0) {
+        layoutLitStars();
+        updateStarCounter();
+        return;
+      }
       wishes = remoteWishes;
       saveWishes();
       layoutLitStars();
@@ -1502,25 +1540,6 @@
       currentDetailWish = null;
       hideModal(wishDetailModal);
       showToast(t('toastStarDeleted'));
-    });
-
-    document.getElementById('cancelDeleteStarBtn').addEventListener('click', () => {
-      document.getElementById('deleteStarConfirmBox').classList.add('hidden');
-      document.getElementById('deleteStarTriggerBtn').classList.remove('hidden');
-    });
-
-    document.getElementById('confirmDeleteStarBtn').addEventListener('click', () => {
-      if (!currentDetailWish || currentDetailWish.ownerId !== currentClientId) return;
-      const deletedId = currentDetailWish.id;
-      wishes = wishes.filter((w) => w.id !== deletedId);
-      saveWishes();
-      window.__constelleonCloudDeleteWish?.(deletedId);
-      layoutLitStars();
-      updateStarCounter();
-      hoveredStar = null;
-      currentDetailWish = null;
-      hideModal(wishDetailModal);
-      showToast('Đã xóa ngôi sao của bạn.');
     });
 
     document.getElementById('closeWishDetailBtn').addEventListener('click', () => hideModal(wishDetailModal));
@@ -1842,6 +1861,108 @@
     /*************************************************************************
      * 6. LIVE COUNTDOWN TIMER
      *************************************************************************/
+    const TARGET_TIME = new Date('2027-01-22T00:00:00+07:00').getTime();
+    const FANDOM_COLORS = {
+      'RIZER': '#89CFF0',
+      'Thái Tử Phi': '#FFB6C1'
+    };
+
+    const IDB_NAME = 'constelleon_love_db_v1';
+    const IDB_STORE = 'memories';
+    let loveDbPromise = null;
+
+    function openLoveDB() {
+      if (loveDbPromise) return loveDbPromise;
+      loveDbPromise = new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+      return loveDbPromise;
+    }
+
+    async function dbGetAllMemories() {
+      try {
+        const db = await openLoveDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => {
+            const items = (req.result || []).filter((item) => item && item.id !== 'custom_bg_music');
+            resolve(items);
+          };
+          req.onerror = () => resolve([]);
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    let currentClientId = '';
+    try {
+      currentClientId = localStorage.getItem(CLIENT_ID_KEY) || '';
+      if (!currentClientId) {
+        currentClientId = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(CLIENT_ID_KEY, currentClientId);
+      }
+    } catch {
+      currentClientId = 'c_session_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    let activeTab = 'shine';
+    let wishes = [];
+    let memories = [];
+    let currentDetailWish = null;
+    let pendingMedia = null;
+    let activeCardObjectUrls = [];
+    let mediaRecorder = null;
+    let recordStream = null;
+    let recordedChunks = [];
+    let isRecording = false;
+    let recordStartTime = 0;
+    let recordTimerInterval = null;
+
+    let sharedConfig = {
+      musicUrl: '',
+      musicName: '',
+      audioEnabled: false,
+      defaultCamera: { x: 0, y: 0 }
+    };
+
+    function loadLocalConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            sharedConfig = { ...sharedConfig, ...parsed };
+          }
+        }
+      } catch {}
+    }
+
+    function saveLocalConfig() {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(sharedConfig));
+      } catch {}
+    }
+
+    function updateSharedConfig(patch) {
+      sharedConfig = { ...sharedConfig, ...patch };
+      saveLocalConfig();
+      window.__constelleonCloudPushConfig?.(patch);
+    }
+
     function updateCountdown() {
       const diff = Math.max(0, TARGET_TIME - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
