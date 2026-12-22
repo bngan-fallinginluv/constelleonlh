@@ -171,23 +171,40 @@
         </div>
 
         <!-- Mobile Music Toggle -->
-        <button
-          id="audioToggleMobile"
-          type="button"
-          class="lg:hidden glass-pill p-2.5 rounded-2xl flex items-center gap-1.5 text-sky-100 hover:bg-white/10 transition"
-          aria-label="Bật hoặc tắt nhạc nền"
-          title="Bật/tắt âm thanh nền"
-        >
-          <svg class="w-4 h-4 audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M11 5L6 9H2v6h4l5 4V5z" />
-            <path class="wave-on hidden" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
-            <path class="wave-off" d="M23 9l-6 6M17 9l6 6" />
-          </svg>
-        </button>
-        <label class="lg:hidden glass-pill px-2.5 py-2 rounded-2xl flex items-center text-[11px] text-sky-100/90 hover:bg-white/10 transition cursor-pointer" title="Chọn file nhạc nền">
-          <input id="bgMusicFileInputMobile" type="file" accept="audio/*" class="sr-only" />
-          <span>Nhạc</span>
-        </label>
+        <div class="lg:hidden flex items-center gap-2">
+          <div class="glass-pill rounded-2xl p-0.5 inline-flex items-center gap-0.5" role="group" aria-label="Language selector">
+            <button
+              id="langViMobile"
+              type="button"
+              data-lang-option="vi"
+              class="px-2 py-1.5 rounded-xl text-[11px] font-semibold tracking-wider transition bg-white/15 text-white"
+            >
+              VIE
+            </button>
+            <button
+              id="langEnMobile"
+              type="button"
+              data-lang-option="en"
+              class="px-2 py-1.5 rounded-xl text-[11px] font-semibold tracking-wider transition text-sky-100/70 hover:text-white"
+            >
+              EN
+            </button>
+          </div>
+          <span data-i18n="musicLabel" class="text-[11px] tracking-[0.16em] uppercase text-sky-100/70">Music</span>
+          <button
+            id="audioToggleMobile"
+            type="button"
+            class="glass-pill p-2.5 rounded-2xl flex items-center gap-1.5 text-sky-100 hover:bg-white/10 transition"
+            aria-label="Bật hoặc tắt nhạc nền"
+            title="Bật/tắt âm thanh nền"
+          >
+            <svg class="w-4 h-4 audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path class="wave-on hidden" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+              <path class="wave-off" d="M23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Center Tabs & Countdown (Desktop & Mobile) -->
@@ -209,10 +226,25 @@
         </div>
 
         <div class="hidden lg:flex items-center gap-2">
-          <label class="glass-pill px-3 py-2 rounded-2xl flex items-center text-xs text-sky-100/90 hover:bg-white/10 transition cursor-pointer" title="Chọn file nhạc nền">
-            <input id="bgMusicFileInput" type="file" accept="audio/*" class="sr-only" />
-            <span>Nhạc</span>
-          </label>
+          <div class="glass-pill rounded-2xl p-0.5 inline-flex items-center gap-0.5" role="group" aria-label="Language selector">
+            <button
+              id="langViDesktop"
+              type="button"
+              data-lang-option="vi"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition bg-white/15 text-white"
+            >
+              VIE
+            </button>
+            <button
+              id="langEnDesktop"
+              type="button"
+              data-lang-option="en"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition text-sky-100/70 hover:text-white"
+            >
+              EN
+            </button>
+          </div>
+          <span data-i18n="musicLabel" class="text-[11px] tracking-[0.16em] uppercase text-sky-100/70">Music</span>
           <button
             id="audioToggleDesktop"
             type="button"
@@ -247,6 +279,7 @@
         <button
           id="resetCameraBtn"
           type="button"
+          data-i18n="resetCamera"
           class="hidden glass-pill hover:bg-white/15 rounded-full px-3.5 py-1.5 text-[11px] text-sky-100/90 pointer-events-auto transition"
           title="Đưa góc nhìn bầu trời về mặc định"
         >
@@ -281,7 +314,7 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.6 6.8L22 10l-5.6 4.7L18 22l-6-3.8L6 22l1.6-7.3L2 10l7.4-1.2L12 2z" />
           </svg>
-          Thắp sáng ngôi sao
+          <span data-i18n="lightStarBtn">Thắp sáng ngôi sao</span>
         </button>
       </div>
     </section>
@@ -291,7 +324,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <h2 class="font-display text-2xl sm:text-3xl tracking-[0.14em] text-white">LOVE</h2>
-          <p class="text-sm text-sky-100/75 mt-1">
+          <p data-i18n-html="loveSubtitle" class="text-sm text-sky-100/75 mt-1">
             Nơi lưu giữ những kỷ niệm, mẩu chuyện nhỏ và tình cảm dành cho <span class="text-white font-medium">UPRIZE LEON</span>.
           </p>
         </div>
@@ -302,7 +335,7 @@
           class="btn-shine rounded-full px-6 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2 self-start sm:self-auto"
         >
           <span>✦</span>
-          Gửi kỷ niệm
+          <span data-i18n="sendMemoryBtn">Gửi kỷ niệm</span>
         </button>
       </div>
 
@@ -313,13 +346,14 @@
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
         </div>
-        <h3 class="text-lg font-medium text-white mb-2">Chưa có kỷ niệm nào được chia sẻ</h3>
-        <p class="text-sm text-slate-300/80 leading-relaxed mb-6">
+        <h3 data-i18n="loveEmptyTitle" class="text-lg font-medium text-white mb-2">Chưa có kỷ niệm nào được chia sẻ</h3>
+        <p data-i18n="loveEmptyDesc" class="text-sm text-slate-300/80 leading-relaxed mb-6">
           Hãy là người đầu tiên viết lại một khoảnh khắc đáng nhớ hoặc lời nhắn gửi yêu thương đến Leon nhân dịp sinh nhật sắp tới.
         </p>
         <button
           id="openMemoryEmptyBtn"
           type="button"
+          data-i18n="loveFirstMemoryBtn"
           class="glass-pill hover:bg-white/15 transition rounded-full px-5 py-2.5 text-xs font-medium tracking-wide text-white"
         >
           Gửi kỷ niệm đầu tiên
@@ -367,17 +401,19 @@
         <button
           id="deleteStarTriggerBtn"
           type="button"
+          data-i18n="deleteOwnStar"
           class="w-full rounded-2xl border border-rose-400/35 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-xs font-medium py-2.5 transition"
         >
           Xóa ngôi sao của bạn
         </button>
 
         <div id="deleteStarConfirmBox" class="hidden flex items-center justify-between gap-2 bg-rose-500/10 border border-rose-400/30 rounded-2xl p-2.5">
-          <span class="text-xs text-rose-100 pl-1.5">Chắc chắn xóa ngôi sao này?</span>
+          <span data-i18n="deleteStarConfirm" class="text-xs text-rose-100 pl-1.5">Chắc chắn xóa ngôi sao này?</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <button
               id="cancelDeleteStarBtn"
               type="button"
+              data-i18n="cancel"
               class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] text-white transition"
             >
               Hủy
@@ -385,6 +421,7 @@
             <button
               id="confirmDeleteStarBtn"
               type="button"
+              data-i18n="delete"
               class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-[11px] font-medium text-white transition"
             >
               Xóa
@@ -407,29 +444,31 @@
         ✕
       </button>
 
-      <h3 class="font-display text-xl tracking-[0.12em] text-white mb-1">Thắp sáng ngôi sao</h3>
-      <p class="text-xs text-slate-300/80 mb-5">Gửi lời chúc của bạn lên bầu trời <span class="text-white">UPRIZE LEON</span>.</p>
+      <h3 data-i18n="wishModalTitle" class="font-display text-xl tracking-[0.12em] text-white mb-1">Thắp sáng ngôi sao</h3>
+      <p data-i18n-html="wishModalDesc" class="text-xs text-slate-300/80 mb-5">Gửi lời chúc của bạn lên bầu trời <span class="text-white">UPRIZE LEON</span>.</p>
 
       <form id="wishForm" class="space-y-4">
         <div>
-          <label for="wishName" class="block text-xs font-medium text-sky-100 mb-1.5">Tên của bạn</label>
+          <label for="wishName" data-i18n="yourName" class="block text-xs font-medium text-sky-100 mb-1.5">Tên của bạn</label>
           <input
             id="wishName"
             type="text"
             required
             maxlength="40"
+            data-i18n-placeholder="wishNamePlaceholder"
             placeholder="Ví dụ: Hoàng Long, Leon, Long Kute"
             class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#89CFF0] focus:ring-1 focus:ring-[#89CFF0]"
           />
         </div>
 
         <div>
-          <label for="wishMessage" class="block text-xs font-medium text-sky-100 mb-1.5">Lời chúc gửi đến Leon</label>
+          <label for="wishMessage" data-i18n="wishLabel" class="block text-xs font-medium text-sky-100 mb-1.5">Lời chúc gửi đến Leon</label>
           <textarea
             id="wishMessage"
             required
             rows="4"
             maxlength="400"
+            data-i18n-placeholder="wishMsgPlaceholder"
             placeholder="Chúc Long Hoàng tuổi mới thật rực rỡ và luôn tỏa sáng..."
             class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#89CFF0] focus:ring-1 focus:ring-[#89CFF0] resize-none"
           ></textarea>
@@ -437,6 +476,7 @@
 
         <button
           type="submit"
+          data-i18n="lightNowBtn"
           class="btn-shine w-full rounded-2xl py-3 text-sm font-semibold tracking-wide"
         >
           ✦ Thắp sáng ngay
@@ -457,29 +497,31 @@
         ✕
       </button>
 
-      <h3 class="font-display text-xl tracking-[0.12em] text-white mb-1">Gửi kỷ niệm</h3>
-      <p class="text-xs text-slate-300/80 mb-5">Lưu giữ một khoảnh khắc đẹp cùng <span class="text-white">UPRIZE LEON</span>.</p>
+      <h3 data-i18n="memoryModalTitle" class="font-display text-xl tracking-[0.12em] text-white mb-1">Gửi kỷ niệm</h3>
+      <p data-i18n-html="memoryModalDesc" class="text-xs text-slate-300/80 mb-5">Lưu giữ một khoảnh khắc đẹp cùng <span class="text-white">UPRIZE LEON</span>.</p>
 
       <form id="memoryForm" class="space-y-4">
         <div>
-          <label for="memoryName" class="block text-xs font-medium text-sky-100 mb-1.5">Tên của bạn</label>
+          <label for="memoryName" data-i18n="yourName" class="block text-xs font-medium text-sky-100 mb-1.5">Tên của bạn</label>
           <input
             id="memoryName"
             type="text"
             required
             maxlength="40"
+            data-i18n-placeholder="memoryNamePlaceholder"
             placeholder="Tên hoặc nickname của bạn"
             class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB6C1] focus:ring-1 focus:ring-[#FFB6C1]"
           />
         </div>
 
         <div>
-          <label for="memoryMessage" class="block text-xs font-medium text-sky-100 mb-1.5">Kỷ niệm / Lời nhắn</label>
+          <label for="memoryMessage" data-i18n="memoryLabel" class="block text-xs font-medium text-sky-100 mb-1.5">Kỷ niệm / Lời nhắn</label>
           <textarea
             id="memoryMessage"
             required
             rows="3"
             maxlength="600"
+            data-i18n-placeholder="memoryMsgPlaceholder"
             placeholder="Kể lại khoảnh khắc đáng nhớ của bạn cùng Leon..."
             class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB6C1] focus:ring-1 focus:ring-[#FFB6C1] resize-none"
           ></textarea>
@@ -487,7 +529,7 @@
 
         <!-- Media Attachment Options (Image / Video / Voice) -->
         <div class="space-y-2.5">
-          <span class="block text-xs font-medium text-sky-100">Đính kèm phương tiện (tuỳ chọn)</span>
+          <span data-i18n="attachMedia" class="block text-xs font-medium text-sky-100">Đính kèm phương tiện (tuỳ chọn)</span>
           <div class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 transition px-2.5 py-2 text-center text-[11px] font-medium text-sky-100 flex flex-col items-center gap-1">
               <input id="mediaImageInput" type="file" accept="image/*" class="sr-only" />
@@ -496,7 +538,7 @@
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <path d="M21 15l-5-5L5 21" />
               </svg>
-              <span>Ảnh</span>
+              <span data-i18n="mediaPhoto">Ảnh</span>
             </label>
 
             <label class="cursor-pointer rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 transition px-2.5 py-2 text-center text-[11px] font-medium text-sky-100 flex flex-col items-center gap-1">
@@ -505,7 +547,7 @@
                 <polygon points="23 7 16 12 23 17 23 7" />
                 <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
               </svg>
-              <span>Video</span>
+              <span data-i18n="mediaVideo">Video</span>
             </label>
 
             <label class="cursor-pointer rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 transition px-2.5 py-2 text-center text-[11px] font-medium text-sky-100 flex flex-col items-center gap-1">
@@ -515,7 +557,7 @@
                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                 <line x1="12" y1="19" x2="12" y2="23" />
               </svg>
-              <span>Voice</span>
+              <span data-i18n="mediaVoice">Voice</span>
             </label>
           </div>
 
@@ -526,7 +568,7 @@
             class="w-full rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs font-medium text-slate-200 transition flex items-center justify-center gap-2"
           >
             <span id="recordDot" class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-            <span id="recordBtnLabel">Ghi âm trực tiếp bằng micro</span>
+            <span id="recordBtnLabel" data-i18n="recordVoice">Ghi âm trực tiếp bằng micro</span>
           </button>
 
           <!-- Media Preview Box -->
@@ -545,6 +587,7 @@
 
         <button
           type="submit"
+          data-i18n="saveMemoryBtn"
           class="btn-shine w-full rounded-2xl py-3 text-sm font-semibold tracking-wide"
         >
           Lưu kỷ niệm
@@ -676,136 +719,145 @@
     const MEMORIES_KEY = 'constelleon_love_memories_v2';
     const CONFIG_KEY = 'constelleon_shared_config_v1';
     const CLIENT_ID_KEY = 'constelleon_client_id';
+    const LANG_KEY = 'constelleon_lang';
 
-    function getOrCreateClientId() {
-      try {
-        let id = localStorage.getItem(CLIENT_ID_KEY);
-        if (!id) {
-          id = (window.crypto && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : 'client_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
-          localStorage.setItem(CLIENT_ID_KEY, id);
-        }
-        return id;
-      } catch {
-        return 'client_ephemeral_' + Date.now();
+    const I18N = {
+      vi: {
+        langBtn: 'EN',
+        musicLabel: 'Music',
+        resetCamera: 'Về tâm chòm sao',
+        starCounter: (n) => `${n} ngôi sao đã thắp sáng`,
+        lightStarBtn: 'Thắp sáng ngôi sao',
+        loveSubtitle: 'Nơi lưu giữ những kỷ niệm, mẩu chuyện nhỏ và tình cảm dành cho <span class="text-white font-medium">UPRIZE LEON</span>.',
+        sendMemoryBtn: 'Gửi kỷ niệm',
+        loveEmptyTitle: 'Chưa có kỷ niệm nào được chia sẻ',
+        loveEmptyDesc: 'Hãy là người đầu tiên viết lại một khoảnh khắc đáng nhớ hoặc lời nhắn gửi yêu thương đến Leon nhân dịp sinh nhật sắp tới.',
+        loveFirstMemoryBtn: 'Gửi kỷ niệm đầu tiên',
+        deleteOwnStar: 'Xóa ngôi sao của bạn',
+        deleteStarConfirm: 'Chắc chắn xóa ngôi sao này?',
+        cancel: 'Hủy',
+        delete: 'Xóa',
+        starOrder: (n) => `Ngôi sao #${n}`,
+        wishModalTitle: 'Thắp sáng ngôi sao',
+        wishModalDesc: 'Gửi lời chúc của bạn lên bầu trời <span class="text-white">UPRIZE LEON</span>.',
+        yourName: 'Tên của bạn',
+        wishNamePlaceholder: 'Ví dụ: Hoàng Long, Leon, Long Kute',
+        wishLabel: 'Lời chúc gửi đến Leon',
+        wishMsgPlaceholder: 'Chúc Long Hoàng tuổi mới thật rực rỡ và luôn tỏa sáng...',
+        lightNowBtn: '✦ Thắp sáng ngay',
+        memoryModalTitle: 'Gửi kỷ niệm',
+        memoryModalDesc: 'Lưu giữ một khoảnh khắc đẹp cùng <span class="text-white">UPRIZE LEON</span>.',
+        memoryNamePlaceholder: 'Tên hoặc nickname của bạn',
+        memoryLabel: 'Kỷ niệm / Lời nhắn',
+        memoryMsgPlaceholder: 'Kể lại khoảnh khắc đáng nhớ của bạn cùng Leon...',
+        attachMedia: 'Đính kèm phương tiện (tuỳ chọn)',
+        mediaPhoto: 'Ảnh',
+        mediaVideo: 'Video',
+        mediaVoice: 'Voice',
+        recordVoice: 'Ghi âm trực tiếp bằng micro',
+        recordingLabel: (t) => `Đang ghi âm (${t}) · Bấm để dừng`,
+        saveMemoryBtn: 'Lưu kỷ niệm',
+        toastStarLit: '✦ Đã thắp sáng ngôi sao của bạn lên bầu trời!',
+        toastStarDeleted: 'Đã xóa ngôi sao của bạn.',
+        toastMemorySaved: '♥ Kỷ niệm của bạn đã được lưu lại!',
+        toastMemoryDeleted: 'Đã xóa kỷ niệm của bạn.',
+        toastMicDenied: 'Không thể truy cập micro. Vui lòng cấp quyền ghi âm.',
+        toastStopRecording: 'Vui lòng dừng ghi âm trước khi lưu.',
+        toastNoRecorder: 'Trình duyệt không hỗ trợ ghi âm trực tiếp.',
+        voiceRecordingName: 'Bản ghi âm'
+      },
+      en: {
+        langBtn: 'VI',
+        musicLabel: 'Music',
+        resetCamera: 'Center constellation',
+        starCounter: (n) => `${n} stars lit`,
+        lightStarBtn: 'Light a star',
+        loveSubtitle: 'A keepsake space for memories, little stories, and love for <span class="text-white font-medium">UPRIZE LEON</span>.',
+        sendMemoryBtn: 'Share memory',
+        loveEmptyTitle: 'No memories shared yet',
+        loveEmptyDesc: 'Be the first to write down a favorite moment or a loving note for Leon ahead of his birthday.',
+        loveFirstMemoryBtn: 'Share the first memory',
+        deleteOwnStar: 'Delete your star',
+        deleteStarConfirm: 'Delete this star?',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        starOrder: (n) => `Star #${n}`,
+        wishModalTitle: 'Light a star',
+        wishModalDesc: 'Send your birthday wish into the <span class="text-white">UPRIZE LEON</span> sky.',
+        yourName: 'Your name',
+        wishNamePlaceholder: 'e.g. Hoang Long, Leon, Long Kute',
+        wishLabel: 'Message for Leon',
+        wishMsgPlaceholder: 'Wishing Long Hoang a radiant new year and endless shine...',
+        lightNowBtn: '✦ Light it now',
+        memoryModalTitle: 'Share a memory',
+        memoryModalDesc: 'Preserve a special moment with <span class="text-white">UPRIZE LEON</span>.',
+        memoryNamePlaceholder: 'Your name or nickname',
+        memoryLabel: 'Memory / Note',
+        memoryMsgPlaceholder: 'Share a memorable moment with Leon...',
+        attachMedia: 'Attach media (optional)',
+        mediaPhoto: 'Photo',
+        mediaVideo: 'Video',
+        mediaVoice: 'Voice',
+        recordVoice: 'Record directly with microphone',
+        recordingLabel: (t) => `Recording (${t}) · Tap to stop`,
+        saveMemoryBtn: 'Save memory',
+        toastStarLit: '✦ Your star is now shining in the sky!',
+        toastStarDeleted: 'Your star has been deleted.',
+        toastMemorySaved: '♥ Your memory has been saved!',
+        toastMemoryDeleted: 'Your memory has been deleted.',
+        toastMicDenied: 'Microphone access denied. Please allow recording permission.',
+        toastStopRecording: 'Please stop recording before saving.',
+        toastNoRecorder: 'Your browser does not support direct voice recording.',
+        voiceRecordingName: 'Voice note'
       }
-    }
-    const currentClientId = getOrCreateClientId();
-
-    const FANDOM_COLORS = {
-      'RIZER': '#89CFF0',
-      'Thái Tử Phi': '#FFB6C1'
     };
 
-    // Target: 00:00 January 22, 2027 (UTC+7 / Vietnam Time)
-    const TARGET_TIME = new Date('2027-01-22T00:00:00+07:00').getTime();
+    let currentLang = 'vi';
+    try {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang === 'en' || savedLang === 'vi') currentLang = savedLang;
+    } catch {}
 
-    // Shared configuration across devices
-    let sharedConfig = {
-      musicUrl: '',
-      musicName: '',
-      audioEnabled: false,
-      defaultCamera: { x: 0, y: 0 }
-    };
-
-    function loadLocalConfig() {
-      try {
-        const raw = localStorage.getItem(CONFIG_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          sharedConfig = {
-            ...sharedConfig,
-            ...parsed,
-            defaultCamera: {
-              x: Number(parsed?.defaultCamera?.x) || 0,
-              y: Number(parsed?.defaultCamera?.y) || 0
-            }
-          };
-        }
-      } catch {}
+    function t(key, ...args) {
+      const val = I18N[currentLang]?.[key] ?? I18N.vi[key];
+      return typeof val === 'function' ? val(...args) : val;
     }
 
-    function saveLocalConfig() {
-      try {
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(sharedConfig));
-      } catch {}
-    }
-
-    function updateSharedConfig(patch, pushCloud = true) {
-      sharedConfig = {
-        ...sharedConfig,
-        ...patch,
-        defaultCamera: patch.defaultCamera
-          ? { x: Number(patch.defaultCamera.x) || 0, y: Number(patch.defaultCamera.y) || 0 }
-          : sharedConfig.defaultCamera
-      };
-      saveLocalConfig();
-      if (pushCloud) {
-        window.__constelleonCloudPushConfig?.(patch);
-      }
-    }
-
-    // Application State
-    let wishes = [];
-    let memories = [];
-    let activeTab = 'shine';
-    let currentDetailWish = null;
-
-    // Pending media state for LOVE form
-    let pendingMedia = null;
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let isRecording = false;
-    let recordStream = null;
-    let recordStartTime = 0;
-    let recordTimerInterval = null;
-    let activeCardObjectUrls = [];
-
-    // IndexedDB helper for large media blobs
-    const IDB_NAME = 'constelleon_love_db';
-    const IDB_STORE = 'memories';
-    let dbPromise = null;
-
-    function openLoveDB() {
-      if (dbPromise) return dbPromise;
-      dbPromise = new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB không được hỗ trợ'));
-          return;
-        }
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-lang-option]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-option') === currentLang;
+        btn.classList.toggle('bg-white/15', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-sky-100/70', !isActive);
+        btn.classList.toggle('hover:text-white', !isActive);
       });
-      return dbPromise;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        el.innerHTML = t(key);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', t(key));
+      });
+      updateStarCounter();
+      renderLoveGrid();
     }
 
-    async function dbGetAllMemories() {
-      try {
-        const db = await openLoveDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, 'readonly');
-          const store = tx.objectStore(IDB_STORE);
-          const req = store.getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-      } catch {
-        try {
-          const raw = localStorage.getItem(MEMORIES_KEY);
-          return raw ? JSON.parse(raw) : [];
-        } catch {
-          return [];
-        }
-      }
+    function setLanguage(lang) {
+      if (lang !== 'vi' && lang !== 'en') return;
+      currentLang = lang;
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+      applyLanguage();
     }
+
+    document.querySelectorAll('[data-lang-option]').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-option')));
+    });
 
     async function dbPutMemory(memory) {
       try {
@@ -1319,7 +1371,7 @@
     }
 
     function updateStarCounter() {
-      document.getElementById('starCounter').textContent = `${wishes.length} ngôi sao đã thắp sáng`;
+      document.getElementById('starCounter').textContent = t('starCounter', wishes.length);
     }
 
     window.__constelleonApplyRemoteWishes = (remoteWishes) => {
@@ -1385,7 +1437,7 @@
 
     function formatDate(iso) {
       try {
-        return new Date(iso).toLocaleString('vi-VN', {
+        return new Date(iso).toLocaleString(currentLang === 'en' ? 'en-US' : 'vi-VN', {
           hour: '2-digit',
           minute: '2-digit',
           day: '2-digit',
@@ -1411,7 +1463,7 @@
       badge.style.border = `1px solid ${color}66`;
 
       document.getElementById('detailMessage').textContent = wish.message;
-      document.getElementById('detailStarOrder').textContent = `Ngôi sao #${orderNum}`;
+      document.getElementById('detailStarOrder').textContent = t('starOrder', orderNum);
       document.getElementById('detailTimestamp').textContent = formatDate(wish.createdAt);
 
       const ownerActions = document.getElementById('detailOwnerActions');
@@ -1431,6 +1483,25 @@
     document.getElementById('deleteStarTriggerBtn').addEventListener('click', () => {
       document.getElementById('deleteStarTriggerBtn').classList.add('hidden');
       document.getElementById('deleteStarConfirmBox').classList.remove('hidden');
+    });
+
+    document.getElementById('cancelDeleteStarBtn').addEventListener('click', () => {
+      document.getElementById('deleteStarConfirmBox').classList.add('hidden');
+      document.getElementById('deleteStarTriggerBtn').classList.remove('hidden');
+    });
+
+    document.getElementById('confirmDeleteStarBtn').addEventListener('click', () => {
+      if (!currentDetailWish || currentDetailWish.ownerId !== currentClientId) return;
+      const deletedId = currentDetailWish.id;
+      wishes = wishes.filter((w) => w.id !== deletedId);
+      saveWishes();
+      window.__constelleonCloudDeleteWish?.(deletedId);
+      layoutLitStars();
+      updateStarCounter();
+      hoveredStar = null;
+      currentDetailWish = null;
+      hideModal(wishDetailModal);
+      showToast(t('toastStarDeleted'));
     });
 
     document.getElementById('cancelDeleteStarBtn').addEventListener('click', () => {
@@ -1501,7 +1572,7 @@
 
       e.target.reset();
       hideModal(wishFormModal);
-      showToast('✦ Đã thắp sáng ngôi sao của bạn lên bầu trời!');
+      showToast(t('toastStarLit'));
     });
 
     function clearPendingMedia() {
@@ -1558,7 +1629,7 @@
       const dot = document.getElementById('recordDot');
       const label = document.getElementById('recordBtnLabel');
       if (dot) dot.classList.remove('animate-ping');
-      if (label) label.textContent = 'Ghi âm trực tiếp bằng micro';
+      if (label) label.textContent = t('recordVoice');
     }
 
     document.getElementById('recordVoiceBtn').addEventListener('click', async () => {
@@ -1567,7 +1638,7 @@
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-        showToast('Trình duyệt không hỗ trợ ghi âm trực tiếp.');
+        showToast(t('toastNoRecorder'));
         return;
       }
       try {
@@ -1584,31 +1655,31 @@
             recordStream.getTracks().forEach((t) => t.stop());
             recordStream = null;
           }
-          setPendingMedia('audio', blob, 'Bản ghi âm ' + new Date().toLocaleTimeString('vi-VN'));
+          setPendingMedia('audio', blob, `${t('voiceRecordingName')} ` + new Date().toLocaleTimeString(currentLang === 'en' ? 'en-US' : 'vi-VN'));
         };
         mediaRecorder.start();
         isRecording = true;
         recordStartTime = Date.now();
         document.getElementById('recordDot').classList.add('animate-ping');
         const label = document.getElementById('recordBtnLabel');
-        label.textContent = 'Đang ghi âm (0:00) · Bấm để dừng';
+        label.textContent = t('recordingLabel', '0:00');
 
         clearInterval(recordTimerInterval);
         recordTimerInterval = setInterval(() => {
           const secs = Math.floor((Date.now() - recordStartTime) / 1000);
           const m = Math.floor(secs / 60);
           const s = String(secs % 60).padStart(2, '0');
-          label.textContent = `Đang ghi âm (${m}:${s}) · Bấm để dừng`;
+          label.textContent = t('recordingLabel', `${m}:${s}`);
         }, 500);
       } catch {
-        showToast('Không thể truy cập micro. Vui lòng cấp quyền ghi âm.');
+        showToast(t('toastMicDenied'));
       }
     });
 
     document.getElementById('memoryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isRecording) {
-        showToast('Vui lòng dừng ghi âm trước khi lưu.');
+        showToast(t('toastStopRecording'));
         return;
       }
       const sender = document.getElementById('memoryName').value.trim();
@@ -1635,7 +1706,7 @@
       clearPendingMedia();
       e.target.reset();
       hideModal(memoryFormModal);
-      showToast('♥ Kỷ niệm của bạn đã được lưu lại!');
+      showToast(t('toastMemorySaved'));
     });
 
     const imageLightboxModal = document.getElementById('imageLightboxModal');
@@ -1707,7 +1778,7 @@
             </div>
             <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 pt-2 border-t border-white/10">
               <span>${formatDate(m.createdAt)}</span>
-              ${isOwner ? `<button type="button" data-delete-memory="${escapeHtml(m.id)}" class="text-rose-300/80 hover:text-rose-200 transition font-medium">Xóa</button>` : ''}
+              ${isOwner ? `<button type="button" data-delete-memory="${escapeHtml(m.id)}" class="text-rose-300/80 hover:text-rose-200 transition font-medium">${escapeHtml(t('delete'))}</button>` : ''}
             </div>
           </article>
         `;
@@ -1729,7 +1800,7 @@
           await dbDeleteMemory(id);
           memories = memories.filter((x) => x.id !== id);
           renderLoveGrid();
-          showToast('Đã xóa kỷ niệm của bạn.');
+          showToast(t('toastMemoryDeleted'));
         });
       });
     }
@@ -1795,10 +1866,7 @@
     const bgMusicFileInput = document.getElementById('bgMusicFileInput');
     const bgMusicFileInputMobile = document.getElementById('bgMusicFileInputMobile');
     const BG_MUSIC_DB_KEY = 'custom_bg_music';
-    let audioCtx = null;
-    let masterGain = null;
     let isPlaying = false;
-    let chimeTimer = null;
     let hasCustomMusic = true;
     let customMusicObjectUrl = null;
     const DEFAULT_BGM_SRC = './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3';
@@ -1908,6 +1976,7 @@
       camera.targetY = Number(sharedConfig.defaultCamera?.y) || 0;
       resizeCanvas();
       loadData();
+      applyLanguage();
       loadSavedBgMusic();
       updateCountdown();
       setInterval(updateCountdown, 1000);
