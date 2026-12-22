@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONSTELLEON — BORN TO SHINE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel for editorial celestial look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040814;
+      --bg-mid: #0a1428;
+      --rizer: #89CFF0;
+      --ttp: #FFB6C1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(ellipse at 20% 10%, rgba(137, 207, 240, 0.12), transparent 45%),
+                  radial-gradient(ellipse at 82% 18%, rgba(255, 182, 193, 0.11), transparent 45%),
+                  linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #050a18 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Frosted glass styling */
+    .glass-panel {
+      background: rgba(10, 20, 40, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-pill {
+      background: rgba(12, 24, 48, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Subtle nebula drifting glow */
+    .nebula {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .nebula-blue {
+      width: 46vw;
+      height: 46vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -12%;
+      left: -8%;
+      background: #89CFF0;
+    }
+
+    .nebula-pink {
+      width: 42vw;
+      height: 42vw;
+      max-width: 520px;
+      max-height: 520px;
+      bottom: 8%;
+      right: -10%;
+      background: #FFB6C1;
+      animation-delay: -6s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(24px, 18px) scale(1.06); }
+    }
+
+    /* Primary glowing CTA button */
+    .btn-shine {
+      background: linear-gradient(135deg, rgba(137, 207, 240, 0.95) 0%, rgba(235, 246, 255, 0.96) 50%, rgba(255, 182, 193, 0.95) 100%);
+      color: #061024;
+      box-shadow: 0 0 28px rgba(137, 207, 240, 0.35), 0 0 48px rgba(255, 182, 193, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-shine:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 0 36px rgba(137, 207, 240, 0.5), 0 0 60px rgba(255, 182, 193, 0.32);
+    }
+
+    .btn-shine:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Canvas cursor & touch */
+    #skyCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #skyCanvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(137, 207, 240, 0.3);
+      border-radius: 9999px;
+    }
+
+    /* Modal entrance */
+    .modal-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .modal-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    /* Tab active state */
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col selection:bg-sky-300/30 selection:text-white">
+  <!-- Ambient Nebula Glows -->
+  <div class="nebula nebula-blue"></div>
+  <div class="nebula nebula-pink"></div>
+
+  <!-- Header & Navigation -->
+  <header class="relative z-20 w-full px-4 pt-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <!-- Brand Title + Mobile Audio Toggle -->
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-semibold tracking-[0.22em] text-white drop-shadow-[0_0_14px_rgba(137,207,240,0.45)]">
+            CONSTELLEON
+          </h1>
+          <p class="text-[11px] sm:text-xs tracking-[0.28em] text-sky-200/80 uppercase mt-0.5">
+            BORN TO SHINE · 22.01.2027
+          </p>
+        </div>
+
+        <!-- Mobile Music Toggle -->
+        <button
+          id="audioToggleMobile"
+          type="button"
+          class="lg:hidden glass-pill p-2.5 rounded-2xl flex items-center gap-1.5 text-sky-100 hover:bg-white/10 transition"
+          aria-label="Bật hoặc tắt nhạc nền"
+          title="Bật/tắt âm thanh nền"
+        >
+          <svg class="w-4 h-4 audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="wave-on hidden" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+            <path class="wave-off" d="M23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+        <label class="lg:hidden glass-pill px-2.5 py-2 rounded-2xl flex items-center text-[11px] text-sky-100/90 hover:bg-white/10 transition cursor-pointer" title="Chọn file nhạc nền">
+          <input id="bgMusicFileInputMobile" type="file" accept="audio/*" class="sr-only" />
+          <span>Nhạc</span>
+        </label>
+      </div>
+
+      <!-- Center Tabs & Countdown (Desktop & Mobile) -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+        <nav class="glass-pill rounded-2xl p-1 inline-flex items-center gap-1" aria-label="Chuyển đổi mục">
+          <button id="tabShine" type="button" class="tab-btn active px-4 py-1.5 rounded-xl text-xs font-medium tracking-wider text-slate-200 transition">
+            SHINE
+          </button>
+          <button id="tabLove" type="button" class="tab-btn px-4 py-1.5 rounded-xl text-xs font-medium tracking-wider text-slate-200 transition">
+            LOVE
+          </button>
+        </nav>
+
+        <div class="glass-pill rounded-2xl px-3.5 py-1.5 inline-flex items-center gap-2 text-[11px] text-sky-100/90 tabular-nums">
+          <span id="cdDays">00</span>d :
+          <span id="cdHours">00</span>h :
+          <span id="cdMinutes">00</span>m :
+          <span id="cdSeconds">00</span>s
+        </div>
+
+        <div class="hidden lg:flex items-center gap-2">
+          <label class="glass-pill px-3 py-2 rounded-2xl flex items-center text-xs text-sky-100/90 hover:bg-white/10 transition cursor-pointer" title="Chọn file nhạc nền">
+            <input id="bgMusicFileInput" type="file" accept="audio/*" class="sr-only" />
+            <span>Nhạc</span>
+          </label>
+          <button
+            id="audioToggleDesktop"
+            type="button"
+            class="glass-pill p-2.5 rounded-2xl flex items-center gap-1.5 text-sky-100 hover:bg-white/10 transition"
+            aria-label="Bật hoặc tắt nhạc nền"
+            title="Bật/tắt âm thanh nền"
+          >
+            <svg class="w-4 h-4 audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path class="wave-on hidden" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+              <path class="wave-off" d="M23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 flex flex-col w-full">
+    <!-- SHINE TAB: Interactive Starry Sky Constellation -->
+    <section id="shineSection" class="relative flex-1 flex flex-col w-full min-h-[calc(100vh-140px)]">
+      <!-- Top info bar over canvas -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div class="glass-pill rounded-full px-3.5 py-1.5 inline-flex items-center gap-2 text-xs text-sky-100/90 pointer-events-auto">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#89CFF0] to-[#FFB6C1] animate-pulse"></span>
+          <span id="starCounter">0 ngôi sao đã thắp sáng</span>
+        </div>
+
+        <button
+          id="resetCameraBtn"
+          type="button"
+          class="hidden glass-pill hover:bg-white/15 rounded-full px-3.5 py-1.5 text-[11px] text-sky-100/90 pointer-events-auto transition"
+          title="Đưa góc nhìn bầu trời về mặc định"
+        >
+          Về tâm chòm sao
+        </button>
+      </div>
+
+      <!-- Canvas Wrapper -->
+      <div class="relative flex-1 w-full min-h-[420px] sm:min-h-[520px] mt-1">
+        <canvas id="skyCanvas"></canvas>
+
+        <!-- Hover Tooltip (Desktop) -->
+        <div
+          id="starTooltip"
+          class="pointer-events-none fixed z-30 hidden glass-panel rounded-xl px-3 py-2 max-w-[220px] text-xs shadow-2xl"
+        >
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span id="tooltipDot" class="w-2 h-2 rounded-full"></span>
+            <span id="tooltipName" class="font-semibold text-white truncate"></span>
+          </div>
+          <p id="tooltipFandom" class="text-[10px] tracking-wider uppercase opacity-80"></p>
+        </div>
+      </div>
+
+      <!-- Floating Primary Action Button -->
+      <div class="fixed bottom-6 inset-x-0 z-20 flex justify-center px-4 pointer-events-none">
+        <button
+          id="openWishFormBtn"
+          type="button"
+          class="btn-shine pointer-events-auto rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide inline-flex items-center gap-2.5"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.6 6.8L22 10l-5.6 4.7L18 22l-6-3.8L6 22l1.6-7.3L2 10l7.4-1.2L12 2z" />
+          </svg>
+          Thắp sáng ngôi sao
+        </button>
+      </div>
+    </section>
+
+    <!-- LOVE TAB: Fan Memory Board -->
+    <section id="loveSection" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl tracking-[0.14em] text-white">LOVE</h2>
+          <p class="text-sm text-sky-100/75 mt-1">
+            Nơi lưu giữ những kỷ niệm, mẩu chuyện nhỏ và tình cảm dành cho <span class="text-white font-medium">UPRIZE LEON</span>.
+          </p>
+        </div>
+
+        <button
+          id="openMemoryFormBtn"
+          type="button"
+          class="btn-shine rounded-full px-6 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2 self-start sm:self-auto"
+        >
+          <span>✦</span>
+          Gửi kỷ niệm
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="loveEmptyState" class="glass-panel rounded-3xl p-10 sm:p-14 text-center max-w-xl mx-auto mt-6">
+        <div class="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-[#89CFF0]/20 to-[#FFB6C1]/20 border border-white/15">
+          <svg class="w-5 h-5 text-pink-200" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-white mb-2">Chưa có kỷ niệm nào được chia sẻ</h3>
+        <p class="text-sm text-slate-300/80 leading-relaxed mb-6">
+          Hãy là người đầu tiên viết lại một khoảnh khắc đáng nhớ hoặc lời nhắn gửi yêu thương đến Leon nhân dịp sinh nhật sắp tới.
+        </p>
+        <button
+          id="openMemoryEmptyBtn"
+          type="button"
+          class="glass-pill hover:bg-white/15 transition rounded-full px-5 py-2.5 text-xs font-medium tracking-wide text-white"
+        >
+          Gửi kỷ niệm đầu tiên
+        </button>
+      </div>
+
+      <!-- Memory Card Grid -->
+      <div id="loveGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Wish Detail Modal (Clicking a lit star) -->
+  <div id="wishDetailModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#020612]/70 backdrop-blur-sm modal-backdrop">
+    <div class="glass-panel modal-card rounded-3xl w-full max-w-md p-6 sm:p-7 relative">
+      <button
+        id="closeWishDetailBtn"
+        type="button"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition"
+        aria-label="Đóng"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div id="detailStarOrb" class="w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.6 6.8L22 10l-5.6 4.7L18 22l-6-3.8L6 22l1.6-7.3L2 10l7.4-1.2L12 2z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="detailSender" class="text-base font-semibold text-white"></h3>
+          <span id="detailFandomBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium mt-0.5"></span>
+        </div>
+      </div>
+
+      <p id="detailMessage" class="text-sm sm:text-[15px] leading-relaxed text-slate-100 whitespace-pre-line bg-white/5 border border-white/10 rounded-2xl p-4"></p>
+
+      <div class="mt-4 flex items-center justify-between text-[11px] text-slate-400">
+        <span id="detailStarOrder"></span>
+        <span id="detailTimestamp"></span>
+      </div>
+
+      <!-- Delete Own Star Action (Only visible if star.ownerId === currentClientId) -->
+      <div id="detailOwnerActions" class="hidden mt-4 pt-4 border-t border-white/10">
+        <button
+          id="deleteStarTriggerBtn"
+          type="button"
+          class="w-full rounded-2xl border border-rose-400/35 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-xs font-medium py-2.5 transition"
+        >
+          Xóa ngôi sao của bạn
+        </button>
+
+        <div id="deleteStarConfirmBox" class="hidden flex items-center justify-between gap-2 bg-rose-500/10 border border-rose-400/30 rounded-2xl p-2.5">
+          <span class="text-xs text-rose-100 pl-1.5">Chắc chắn xóa ngôi sao này?</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="cancelDeleteStarBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] text-white transition"
+            >
+              Hủy
+            </button>
+            <button
+              id="confirmDeleteStarBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-[11px] font-medium text-white transition"
+            >
+              Xóa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wish Submission Modal (SHINE) -->
+  <div id="wishFormModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#020612]/75 backdrop-blur-sm modal-backdrop">
+    <div class="glass-panel modal-card rounded-3xl w-full max-w-md p-6 sm:p-7 relative">
+      <button
+        id="closeWishFormBtn"
+        type="button"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition"
+        aria-label="Đóng"
+      >
+        ✕
+      </button>
+
+      <h3 class="font-display text-xl tracking-[0.12em] text-white mb-1">Thắp sáng ngôi sao</h3>
+      <p class="text-xs text-slate-300/80 mb-5">Gửi lời chúc của bạn lên bầu trời <span class="text-white">UPRIZE LEON</span>.</p>
+
+      <form id="wishForm" class="space-y-4">
+        <div>
+          <label for="wishName" class="block text-xs font-medium text-sky-100 mb-1.5">Tên của bạn</label>
+          <input
+            id="wishName"
+            type="text"
+            required
+            maxlength="40"
+            placeholder="Ví dụ: Hoàng Long, Leon, Long Kute"
+            class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#89CFF0] focus:ring-1 focus:ring-[#89CFF0]"
+          />
+        </div>
+
+        <div>
+          <label for="wishMessage" class="block text-xs font-medium text-sky-100 mb-1.5">Lời chúc gửi đến Leon</label>
+          <textarea
+            id="wishMessage"
+            required
+            rows="4"
+            maxlength="400"
+            placeholder="Chúc Long Hoàng tuổi mới thật rực rỡ và luôn tỏa sáng..."
+            class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#89CFF0] focus:ring-1 focus:ring-[#89CFF0] resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-shine w-full rounded-2xl py-3 text-sm font-semibold tracking-wide"
+        >
+          ✦ Thắp sáng ngay
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Memory Submission Modal (LOVE) -->
+  <div id="memoryFormModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#020612]/75 backdrop-blur-sm modal-backdrop">
+    <div class="glass-panel modal-card rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative">
+      <button
+        id="closeMemoryFormBtn"
+        type="button"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition"
+        aria-label="Đóng"
+      >
+        ✕
+      </button>
+
+      <h3 class="font-display text-xl tracking-[0.12em] text-white mb-1">Gửi kỷ niệm</h3>
+      <p class="text-xs text-slate-300/80 mb-5">Lưu giữ một khoảnh khắc đẹp cùng <span class="text-white">UPRIZE LEON</span>.</p>
+
+      <form id="memoryForm" class="space-y-4">
+        <div>
+          <label for="memoryName" class="block text-xs font-medium text-sky-100 mb-1.5">Tên của bạn</label>
+          <input
+            id="memoryName"
+            type="text"
+            required
+            maxlength="40"
+            placeholder="Tên hoặc nickname của bạn"
+            class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB6C1] focus:ring-1 focus:ring-[#FFB6C1]"
+          />
+        </div>
+
+        <div>
+          <label for="memoryMessage" class="block text-xs font-medium text-sky-100 mb-1.5">Kỷ niệm / Lời nhắn</label>
+          <textarea
+            id="memoryMessage"
+            required
+            rows="3"
+            maxlength="600"
+            placeholder="Kể lại khoảnh khắc đáng nhớ của bạn cùng Leon..."
+            class="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB6C1] focus:ring-1 focus:ring-[#FFB6C1] resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Media Attachment Options (Image / Video / Voice) -->
+        <div class="space-y-2.5">
+          <span class="block text-xs font-medium text-sky-100">Đính kèm phương tiện (tuỳ chọn)</span>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 transition px-2.5 py-2 text-center text-[11px] font-medium text-sky-100 flex flex-col items-center gap-1">
+              <input id="mediaImageInput" type="file" accept="image/*" class="sr-only" />
+              <svg class="w-4 h-4 text-[#89CFF0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              <span>Ảnh</span>
+            </label>
+
+            <label class="cursor-pointer rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 transition px-2.5 py-2 text-center text-[11px] font-medium text-sky-100 flex flex-col items-center gap-1">
+              <input id="mediaVideoInput" type="file" accept="video/*" class="sr-only" />
+              <svg class="w-4 h-4 text-[#FFB6C1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+              <span>Video</span>
+            </label>
+
+            <label class="cursor-pointer rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 transition px-2.5 py-2 text-center text-[11px] font-medium text-sky-100 flex flex-col items-center gap-1">
+              <input id="mediaAudioInput" type="file" accept="audio/*" class="sr-only" />
+              <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+              </svg>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <!-- Direct Voice Recorder -->
+          <button
+            id="recordVoiceBtn"
+            type="button"
+            class="w-full rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs font-medium text-slate-200 transition flex items-center justify-center gap-2"
+          >
+            <span id="recordDot" class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span id="recordBtnLabel">Ghi âm trực tiếp bằng micro</span>
+          </button>
+
+          <!-- Media Preview Box -->
+          <div id="mediaPreviewWrap" class="hidden rounded-2xl bg-white/5 border border-white/10 p-2.5 relative">
+            <button
+              id="clearMediaBtn"
+              type="button"
+              class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs flex items-center justify-center"
+              aria-label="Gỡ tệp đính kèm"
+            >
+              ✕
+            </button>
+            <div id="mediaPreviewContent" class="flex items-center justify-center"></div>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-shine w-full rounded-2xl py-3 text-sm font-semibold tracking-wide"
+        >
+          Lưu kỷ niệm
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <button
+      id="closeLightboxBtn"
+      type="button"
+      class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition"
+      aria-label="Đóng ảnh"
+    >
+      ✕
+    </button>
+    <img id="lightboxImg" src="" alt="Ảnh kỷ niệm phóng to" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 glass-panel rounded-full px-5 py-2 text-xs font-medium text-white shadow-2xl"
+  ></div>
+
+  <!-- Firebase Cloud Sync Config -->
+  <script>
+    window.__CONSTELLEON_SYNC__ = {
+      enabled: true,
+      appId: 'constelleon-born-to-shine',
+      firebaseConfig: {
+        apiKey: 'AIzaSyDSXEbZMZejprtkCuwzLhmKXRxBzBRnGVc',
+        authDomain: 'consteleonn.firebaseapp.com',
+        projectId: 'consteleonn',
+        storageBucket: 'consteleonn.firebasestorage.app',
+        messagingSenderId: '729285154934',
+        appId: '1:729285154934:web:aede17b70bf501af61a757'
+      },
+      initialAuthToken: null
+    };
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const syncCfg = window.__CONSTELLEON_SYNC__ || {};
+    let cloudDb = null;
+    let cloudUser = null;
+
+    async function initCloudSync() {
+      if (!syncCfg.enabled || !syncCfg.firebaseConfig) return;
+      try {
+        const app = initializeApp(syncCfg.firebaseConfig);
+        const auth = getAuth(app);
+        cloudDb = getFirestore(app);
+
+        if (syncCfg.initialAuthToken) {
+          const cred = await signInWithCustomToken(auth, syncCfg.initialAuthToken);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+
+        if (!cloudUser) return;
+        const appId = syncCfg.appId || 'constelleon-born-to-shine';
+
+        // 1) Sync wishes across devices
+        const wishesCol = collection(cloudDb, 'artifacts', appId, 'public', 'data', 'wishes');
+        onSnapshot(
+          wishesCol,
+          (snap) => {
+            const remoteWishes = [];
+            snap.forEach((d) => remoteWishes.push(d.data()));
+            remoteWishes.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+            window.__constelleonApplyRemoteWishes?.(remoteWishes);
+          },
+          (err) => console.warn('Lỗi đồng bộ lời chúc:', err)
+        );
+
+        // 2) Sync shared configuration across devices (musicUrl, audioEnabled, defaultCamera)
+        const configDoc = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+        onSnapshot(
+          configDoc,
+          (snap) => {
+            if (!snap.exists()) return;
+            window.__constelleonApplyRemoteConfig?.(snap.data());
+          },
+          (err) => console.warn('Lỗi đồng bộ cấu hình:', err)
+        );
+      } catch (err) {
+        console.warn('Không thể khởi tạo đồng bộ đám mây:', err);
+      }
+    }
+
+    window.__constelleonCloudPushWish = async (wish) => {
+      if (!cloudDb || !cloudUser) return;
+      const appId = syncCfg.appId || 'constelleon-born-to-shine';
+      await setDoc(doc(cloudDb, 'artifacts', appId, 'public', 'data', 'wishes', wish.id), wish);
+    };
+
+    window.__constelleonCloudDeleteWish = async (wishId) => {
+      if (!cloudDb || !cloudUser) return;
+      const appId = syncCfg.appId || 'constelleon-born-to-shine';
+      await deleteDoc(doc(cloudDb, 'artifacts', appId, 'public', 'data', 'wishes', wishId));
+    };
+
+    window.__constelleonCloudPushConfig = async (patch) => {
+      if (!cloudDb || !cloudUser) return;
+      const appId = syncCfg.appId || 'constelleon-born-to-shine';
+      const configDoc = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+      await setDoc(configDoc, { ...patch, updatedAt: new Date().toISOString() }, { merge: true });
+    };
+
+    initCloudSync();
+  </script>
+
+  <script>
+    /*************************************************************************
+     * CONSTELLEON — BORN TO SHINE
+     * Single-file HTML/CSS/JS interactive starry sky & memory board
+     *************************************************************************/
+
+    const WISHES_KEY = 'constelleon_shine_wishes_v2';
+    const MEMORIES_KEY = 'constelleon_love_memories_v2';
+    const CONFIG_KEY = 'constelleon_shared_config_v1';
+    const CLIENT_ID_KEY = 'constelleon_client_id';
+
+    function getOrCreateClientId() {
+      try {
+        let id = localStorage.getItem(CLIENT_ID_KEY);
+        if (!id) {
+          id = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : 'client_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(CLIENT_ID_KEY, id);
+        }
+        return id;
+      } catch {
+        return 'client_ephemeral_' + Date.now();
+      }
+    }
+    const currentClientId = getOrCreateClientId();
+
+    const FANDOM_COLORS = {
+      'RIZER': '#89CFF0',
+      'Thái Tử Phi': '#FFB6C1'
+    };
+
+    // Target: 00:00 January 22, 2027 (UTC+7 / Vietnam Time)
+    const TARGET_TIME = new Date('2027-01-22T00:00:00+07:00').getTime();
+
+    // Shared configuration across devices
+    let sharedConfig = {
+      musicUrl: '',
+      musicName: '',
+      audioEnabled: false,
+      defaultCamera: { x: 0, y: 0 }
+    };
+
+    function loadLocalConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          sharedConfig = {
+            ...sharedConfig,
+            ...parsed,
+            defaultCamera: {
+              x: Number(parsed?.defaultCamera?.x) || 0,
+              y: Number(parsed?.defaultCamera?.y) || 0
+            }
+          };
+        }
+      } catch {}
+    }
+
+    function saveLocalConfig() {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(sharedConfig));
+      } catch {}
+    }
+
+    function updateSharedConfig(patch, pushCloud = true) {
+      sharedConfig = {
+        ...sharedConfig,
+        ...patch,
+        defaultCamera: patch.defaultCamera
+          ? { x: Number(patch.defaultCamera.x) || 0, y: Number(patch.defaultCamera.y) || 0 }
+          : sharedConfig.defaultCamera
+      };
+      saveLocalConfig();
+      if (pushCloud) {
+        window.__constelleonCloudPushConfig?.(patch);
+      }
+    }
+
+    // Application State
+    let wishes = [];
+    let memories = [];
+    let activeTab = 'shine';
+    let currentDetailWish = null;
+
+    // Pending media state for LOVE form
+    let pendingMedia = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+    let recordStream = null;
+    let recordStartTime = 0;
+    let recordTimerInterval = null;
+    let activeCardObjectUrls = [];
+
+    // IndexedDB helper for large media blobs
+    const IDB_NAME = 'constelleon_love_db';
+    const IDB_STORE = 'memories';
+    let dbPromise = null;
+
+    function openLoveDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB không được hỗ trợ'));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return dbPromise;
+    }
+
+    async function dbGetAllMemories() {
+      try {
+        const db = await openLoveDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        try {
+          const raw = localStorage.getItem(MEMORIES_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+    }
+
+    async function dbPutMemory(memory) {
+      try {
+        const db = await openLoveDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(memory);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        showToast('Không thể lưu tệp phương tiện vào trình duyệt.');
+      }
+    }
+
+    async function dbDeleteMemory(id) {
+      try {
+        const db = await openLoveDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
+    }
+
+    /*************************************************************************
+     * 1. CANVAS & UPRIZE LEON CONSTELLATION LAYOUT
+     *************************************************************************/
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    const tooltip = document.getElementById('starTooltip');
+
+    let canvasW = 0;
+    let canvasH = 0;
+    let dpr = 1;
+    let bgStars = [];
+    let letterNodes = [];
+    let letterSegments = [];
+    let litStars = [];
+    let hoveredStar = null;
+    const newStarPulses = {};
+
+    const camera = {
+      offsetX: 0,
+      offsetY: 0,
+      targetX: 0,
+      targetY: 0,
+      velX: 0,
+      velY: 0,
+      isDragging: false,
+      dragMoved: false,
+      suppressClick: false,
+      pointerId: null,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function getMaxCameraOffset() {
+      return {
+        x: Math.max(120, canvasW * 0.36),
+        y: Math.max(85, canvasH * 0.28)
+      };
+    }
+
+    function clampCameraTargets() {
+      const max = getMaxCameraOffset();
+      camera.targetX = Math.max(-max.x, Math.min(max.x, camera.targetX));
+      camera.targetY = Math.max(-max.y, Math.min(max.y, camera.targetY));
+    }
+
+    function updateResetCameraVisibility() {
+      const btn = document.getElementById('resetCameraBtn');
+      if (!btn) return;
+      const dx = camera.offsetX - (sharedConfig.defaultCamera?.x || 0);
+      const dy = camera.offsetY - (sharedConfig.defaultCamera?.y || 0);
+      btn.classList.toggle('hidden', Math.hypot(dx, dy) < 6);
+    }
+
+    const GLYPHS = {
+      U: { w: 0.72, nodes: [[0, 0], [0, 0.78], [0.18, 1], [0.54, 1], [0.72, 0.78], [0.72, 0]], segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]] },
+      P: { w: 0.68, nodes: [[0, 1], [0, 0], [0.52, 0], [0.68, 0.16], [0.68, 0.42], [0.52, 0.56], [0, 0.56]], segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]] },
+      R: { w: 0.72, nodes: [[0, 1], [0, 0], [0.54, 0], [0.7, 0.16], [0.7, 0.4], [0.54, 0.54], [0, 0.54], [0.72, 1]], segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [5, 7]] },
+      I: { w: 0.34, nodes: [[0.17, 0], [0.17, 0.5], [0.17, 1]], segs: [[0, 1], [1, 2]] },
+      Z: { w: 0.72, nodes: [[0, 0], [0.72, 0], [0, 1], [0.72, 1]], segs: [[0, 1], [1, 2], [2, 3]] },
+      E: { w: 0.66, nodes: [[0.66, 0], [0, 0], [0, 0.5], [0.5, 0.5], [0, 1], [0.66, 1]], segs: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5]] },
+      L: { w: 0.62, nodes: [[0, 0], [0, 1], [0.62, 1]], segs: [[0, 1], [1, 2]] },
+      O: { w: 0.76, nodes: [[0.38, 0], [0.72, 0.22], [0.76, 0.5], [0.72, 0.78], [0.38, 1], [0.04, 0.78], [0, 0.5], [0.04, 0.22]], segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]] },
+      N: { w: 0.74, nodes: [[0, 1], [0, 0], [0.74, 1], [0.74, 0]], segs: [[0, 1], [1, 2], [2, 3]] }
+    };
+
+    function initBgStars() {
+      const count = Math.min(220, Math.max(80, Math.floor((canvasW * canvasH) / 6800)));
+      bgStars = [];
+      for (let i = 0; i < count; i++) {
+        bgStars.push({
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
+          r: 0.5 + Math.random() * 1.35,
+          alpha: 0.25 + Math.random() * 0.65,
+          speed: 0.0012 + Math.random() * 0.0028,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function buildWordNodes(word, boxX, boxY, boxW, boxH) {
+      const chars = word.split('');
+      const gapRatio = 0.34;
+      let totalUnits = 0;
+      chars.forEach((ch, idx) => {
+        const g = GLYPHS[ch];
+        if (!g) return;
+        totalUnits += g.w + (idx < chars.length - 1 ? gapRatio : 0);
+      });
+
+      const unitW = boxW / Math.max(totalUnits, 1);
+      let cursorX = boxX;
+
+      chars.forEach((ch, idx) => {
+        const g = GLYPHS[ch];
+        if (!g) return;
+        const gw = g.w * unitW;
+        const baseIndex = letterNodes.length;
+
+        g.nodes.forEach(([nx, ny]) => {
+          letterNodes.push({ x: cursorX + nx * gw, y: boxY + ny * boxH });
+        });
+        g.segs.forEach(([a, b]) => {
+          letterSegments.push([baseIndex + a, baseIndex + b]);
+        });
+        cursorX += gw + gapRatio * unitW;
+      });
+    }
+
+    function buildConstellationLayout() {
+      letterNodes = [];
+      letterSegments = [];
+
+      const padX = Math.max(24, canvasW * 0.07);
+      const availW = Math.max(240, canvasW - padX * 2);
+      const isNarrow = canvasW < 640;
+
+      if (isNarrow) {
+        const lineH = Math.min(82, Math.max(54, canvasH * 0.14));
+        const totalH = lineH * 2 + 38;
+        const startY = Math.max(36, (canvasH - totalH) * 0.42);
+        buildWordNodes('UPRIZE', padX, startY, availW, lineH);
+        buildWordNodes('LEON', padX + availW * 0.12, startY + lineH + 38, availW * 0.76, lineH);
+      } else {
+        const lineH = Math.min(115, Math.max(72, canvasH * 0.22));
+        const startY = Math.max(48, (canvasH - lineH) * 0.44);
+        buildWordNodes('UPRIZE LEON', padX, startY, availW, lineH);
+      }
+
+      layoutLitStars();
+    }
+
+    function seededUnit(seedStr, salt) {
+      let h = 2166136261;
+      const s = seedStr + '|' + salt;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return ((h >>> 0) % 10000) / 10000;
+    }
+
+    function layoutLitStars() {
+      litStars = [];
+      const nodeCount = letterNodes.length;
+
+      for (let i = 0; i < wishes.length; i++) {
+        const w = wishes[i];
+        const phase = seededUnit(w.id, 'phase') * Math.PI * 2;
+
+        if (i < nodeCount) {
+          const node = letterNodes[i];
+          litStars.push({ wish: w, x: node.x, y: node.y, r: canvasW < 640 ? 4.4 : 5.2, isLetter: true, nodeIndex: i, phase });
+        } else {
+          const marginX = Math.max(28, canvasW * 0.05);
+          const marginY = 58;
+          const x = marginX + seededUnit(w.id, 'x') * Math.max(60, canvasW - marginX * 2);
+          const y = marginY + seededUnit(w.id, 'y') * Math.max(80, canvasH - marginY * 2 - 40);
+          litStars.push({ wish: w, x, y, r: 2.8 + seededUnit(w.id, 'r') * 1.9, isLetter: false, nodeIndex: -1, phase });
+        }
+      }
+    }
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvasW = parent.clientWidth;
+      canvasH = Math.max(420, parent.clientHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = canvasW * dpr;
+      canvas.height = canvasH * dpr;
+      canvas.style.width = canvasW + 'px';
+      canvas.style.height = canvasH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      initBgStars();
+      buildConstellationLayout();
+    }
+
+    /*************************************************************************
+     * 2. RENDER LOOP
+     *************************************************************************/
+    function render(time) {
+      if (activeTab === 'shine' && canvasW > 0 && canvasH > 0) {
+        if (!camera.isDragging) {
+          camera.targetX += camera.velX;
+          camera.targetY += camera.velY;
+          camera.velX *= 0.9;
+          camera.velY *= 0.9;
+          clampCameraTargets();
+        }
+        camera.offsetX += (camera.targetX - camera.offsetX) * 0.14;
+        camera.offsetY += (camera.targetY - camera.offsetY) * 0.14;
+        updateResetCameraVisibility();
+
+        const camX = camera.offsetX;
+        const camY = camera.offsetY;
+
+        ctx.clearRect(0, 0, canvasW, canvasH);
+
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i];
+          const parallax = 0.25 + (s.r / 1.85) * 0.45;
+          const sx = (((s.x + camX * parallax) % canvasW) + canvasW) % canvasW;
+          const sy = (((s.y + camY * parallax) % canvasH) + canvasH) % canvasH;
+          const twinkle = 0.55 + 0.45 * Math.sin(time * s.speed + s.phase);
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(235, 245, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        const litByNode = new Map();
+        for (let i = 0; i < litStars.length; i++) {
+          if (litStars[i].isLetter) litByNode.set(litStars[i].nodeIndex, litStars[i]);
+        }
+
+        ctx.save();
+        for (let i = 0; i < letterSegments.length; i++) {
+          const [aIdx, bIdx] = letterSegments[i];
+          const a = letterNodes[aIdx];
+          const b = letterNodes[bIdx];
+          const ax = a.x + camX;
+          const ay = a.y + camY;
+          const bx = b.x + camX;
+          const by = b.y + camY;
+          const starA = litByNode.get(aIdx);
+          const starB = litByNode.get(bIdx);
+
+          if (starA && starB) {
+            const grad = ctx.createLinearGradient(ax, ay, bx, by);
+            grad.addColorStop(0, FANDOM_COLORS[starA.wish.fandom] || '#89CFF0');
+            grad.addColorStop(1, FANDOM_COLORS[starB.wish.fandom] || '#FFB6C1');
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, by);
+            ctx.strokeStyle = grad;
+            ctx.globalAlpha = 0.72;
+            ctx.lineWidth = 1.65;
+            ctx.stroke();
+          } else if (starA || starB) {
+            const color = FANDOM_COLORS[(starA || starB).wish.fandom] || '#89CFF0';
+            ctx.beginPath();
+            ctx.setLineDash([4, 5]);
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, by);
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = 0.35;
+            ctx.lineWidth = 1.15;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.setLineDash([2, 10]);
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, by);
+            ctx.strokeStyle = 'rgba(180, 215, 255, 0.055)';
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        const extraStars = litStars.filter(s => !s.isLetter);
+        if (extraStars.length > 1) {
+          ctx.save();
+          ctx.lineWidth = 0.85;
+          for (let i = 0; i < extraStars.length; i++) {
+            const s1 = extraStars[i];
+            for (let j = i + 1; j < extraStars.length; j++) {
+              const s2 = extraStars[j];
+              const dist = Math.hypot(s1.x - s2.x, s1.y - s2.y);
+              if (dist < 110) {
+                ctx.beginPath();
+                ctx.moveTo(s1.x + camX, s1.y + camY);
+                ctx.lineTo(s2.x + camX, s2.y + camY);
+                ctx.strokeStyle = `rgba(210, 232, 255, ${((1 - dist / 110) * 0.22).toFixed(3)})`;
+                ctx.stroke();
+              }
+            }
+          }
+          ctx.restore();
+        }
+
+        for (let i = 0; i < letterNodes.length; i++) {
+          if (litByNode.has(i)) continue;
+          const n = letterNodes[i];
+          ctx.beginPath();
+          ctx.arc(n.x + camX, n.y + camY, canvasW < 640 ? 1.35 : 1.65, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(195, 224, 255, 0.1)';
+          ctx.fill();
+        }
+
+        for (let i = 0; i < litStars.length; i++) {
+          const s = litStars[i];
+          const sx = s.x + camX;
+          const sy = s.y + camY;
+          const color = FANDOM_COLORS[s.wish.fandom] || '#89CFF0';
+          const isHovered = hoveredStar === s;
+          const pulseVal = newStarPulses[s.wish.id] || 0;
+          const breathe = 0.9 + 0.14 * Math.sin(time * 0.0028 + s.phase);
+
+          if (pulseVal > 0) {
+            const ringR = s.r + (1 - pulseVal) * 34;
+            ctx.beginPath();
+            ctx.arc(sx, sy, ringR, 0, Math.PI * 2);
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = pulseVal * 0.75;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            newStarPulses[s.wish.id] = Math.max(0, pulseVal - 0.014);
+          }
+
+          const haloR = (s.r * (isHovered ? 4.4 : 3.2)) * breathe;
+          const halo = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, haloR);
+          halo.addColorStop(0, color);
+          halo.addColorStop(0.35, color + '66');
+          halo.addColorStop(1, color + '00');
+          ctx.beginPath();
+          ctx.arc(sx, sy, haloR, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r * (isHovered ? 1.32 : 1), 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+
+          if (isHovered || s.isLetter) {
+            const flare = s.r * (isHovered ? 2.8 : 1.9);
+            ctx.beginPath();
+            ctx.moveTo(sx - flare, sy);
+            ctx.lineTo(sx + flare, sy);
+            ctx.moveTo(sx, sy - flare);
+            ctx.lineTo(sx, sy + flare);
+            ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    /*************************************************************************
+     * 3. CANVAS INTERACTIONS
+     *************************************************************************/
+    function findStarAt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const hitRadius = canvasW < 640 ? 22 : 16;
+
+      let closest = null;
+      let minDist = hitRadius;
+      for (let i = 0; i < litStars.length; i++) {
+        const s = litStars[i];
+        const d = Math.hypot((s.x + camera.offsetX) - x, (s.y + camera.offsetY) - y);
+        if (d < minDist) {
+          minDist = d;
+          closest = s;
+        }
+      }
+      return closest;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      camera.isDragging = true;
+      camera.dragMoved = false;
+      camera.pointerId = e.pointerId;
+      camera.lastX = e.clientX;
+      camera.lastY = e.clientY;
+      camera.velX = 0;
+      camera.velY = 0;
+      tooltip.classList.add('hidden');
+      canvas.classList.add('is-dragging');
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (camera.isDragging && e.pointerId === camera.pointerId) {
+        const dx = e.clientX - camera.lastX;
+        const dy = e.clientY - camera.lastY;
+        if (Math.hypot(dx, dy) > 4) camera.dragMoved = true;
+        camera.lastX = e.clientX;
+        camera.lastY = e.clientY;
+
+        camera.targetX += dx;
+        camera.targetY += dy;
+        camera.velX = dx * 0.45;
+        camera.velY = dy * 0.45;
+        clampCameraTargets();
+        return;
+      }
+
+      const hit = findStarAt(e.clientX, e.clientY);
+      hoveredStar = hit;
+      if (hit) {
+        canvas.style.cursor = 'pointer';
+        const color = FANDOM_COLORS[hit.wish.fandom] || '#89CFF0';
+        document.getElementById('tooltipDot').style.background = color;
+        document.getElementById('tooltipDot').style.boxShadow = `0 0 8px ${color}`;
+        document.getElementById('tooltipName').textContent = hit.wish.sender;
+        document.getElementById('tooltipFandom').textContent = hit.wish.fandom;
+        document.getElementById('tooltipFandom').style.color = color;
+
+        tooltip.style.left = Math.min(window.innerWidth - 230, e.clientX + 14) + 'px';
+        tooltip.style.top = Math.max(12, e.clientY - 12) + 'px';
+        tooltip.classList.remove('hidden');
+      } else {
+        canvas.style.cursor = 'grab';
+        tooltip.classList.add('hidden');
+      }
+    });
+
+    function finishPointerDrag(e) {
+      if (!camera.isDragging) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== camera.pointerId) return;
+      camera.isDragging = false;
+      camera.suppressClick = camera.dragMoved;
+      camera.pointerId = null;
+      canvas.classList.remove('is-dragging');
+      try {
+        if (e && e.pointerId !== undefined) canvas.releasePointerCapture(e.pointerId);
+      } catch {}
+    }
+
+    canvas.addEventListener('pointerup', finishPointerDrag);
+    canvas.addEventListener('pointercancel', finishPointerDrag);
+
+    canvas.addEventListener('pointerleave', () => {
+      hoveredStar = null;
+      tooltip.classList.add('hidden');
+      if (!camera.isDragging) canvas.style.cursor = 'grab';
+    });
+
+    canvas.addEventListener('click', (e) => {
+      if (camera.suppressClick) {
+        camera.suppressClick = false;
+        return;
+      }
+      const hit = findStarAt(e.clientX, e.clientY);
+      if (hit) openWishDetail(hit.wish, litStars.indexOf(hit) + 1);
+    });
+
+    document.getElementById('resetCameraBtn').addEventListener('click', () => {
+      camera.targetX = Number(sharedConfig.defaultCamera?.x) || 0;
+      camera.targetY = Number(sharedConfig.defaultCamera?.y) || 0;
+      camera.velX = 0;
+      camera.velY = 0;
+    });
+
+    /*************************************************************************
+     * 4. STORAGE & REMOTE SYNC CALLBACKS
+     *************************************************************************/
+    async function loadData() {
+      try {
+        const rawWishes = localStorage.getItem(WISHES_KEY);
+        wishes = rawWishes ? JSON.parse(rawWishes) : [];
+        if (!Array.isArray(wishes)) wishes = [];
+      } catch {
+        wishes = [];
+      }
+
+      const loadedMemories = await dbGetAllMemories();
+      memories = Array.isArray(loadedMemories)
+        ? loadedMemories.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        : [];
+
+      updateStarCounter();
+      layoutLitStars();
+      renderLoveGrid();
+    }
+
+    function saveWishes() {
+      try {
+        localStorage.setItem(WISHES_KEY, JSON.stringify(wishes));
+      } catch {}
+    }
+
+    function updateStarCounter() {
+      document.getElementById('starCounter').textContent = `${wishes.length} ngôi sao đã thắp sáng`;
+    }
+
+    window.__constelleonApplyRemoteWishes = (remoteWishes) => {
+      if (!Array.isArray(remoteWishes)) return;
+      wishes = remoteWishes;
+      saveWishes();
+      layoutLitStars();
+      updateStarCounter();
+    };
+
+    window.__constelleonApplyRemoteConfig = (remoteCfg) => {
+      if (!remoteCfg || typeof remoteCfg !== 'object') return;
+      const prevUrl = sharedConfig.musicUrl;
+      const prevEnabled = sharedConfig.audioEnabled;
+
+      sharedConfig = {
+        ...sharedConfig,
+        musicUrl: typeof remoteCfg.musicUrl === 'string' ? remoteCfg.musicUrl : sharedConfig.musicUrl,
+        musicName: typeof remoteCfg.musicName === 'string' ? remoteCfg.musicName : sharedConfig.musicName,
+        audioEnabled: typeof remoteCfg.audioEnabled === 'boolean' ? remoteCfg.audioEnabled : sharedConfig.audioEnabled,
+        defaultCamera: remoteCfg.defaultCamera
+          ? { x: Number(remoteCfg.defaultCamera.x) || 0, y: Number(remoteCfg.defaultCamera.y) || 0 }
+          : sharedConfig.defaultCamera
+      };
+      saveLocalConfig();
+
+      if (sharedConfig.musicUrl && sharedConfig.musicUrl !== prevUrl) {
+        bgMusicEl.src = sharedConfig.musicUrl;
+        hasCustomMusic = true;
+      }
+
+      if (sharedConfig.defaultCamera) {
+        camera.targetX = sharedConfig.defaultCamera.x;
+        camera.targetY = sharedConfig.defaultCamera.y;
+        clampCameraTargets();
+      }
+
+      if (sharedConfig.audioEnabled !== prevEnabled) {
+        if (sharedConfig.audioEnabled && !isPlaying) {
+          startAmbientAudio();
+        } else if (!sharedConfig.audioEnabled && isPlaying) {
+          stopAmbientAudio();
+        }
+      }
+    };
+
+    /*************************************************************************
+     * 5. MODALS & UI HANDLERS
+     *************************************************************************/
+    const wishDetailModal = document.getElementById('wishDetailModal');
+    const wishFormModal = document.getElementById('wishFormModal');
+    const memoryFormModal = document.getElementById('memoryFormModal');
+
+    function showModal(el) {
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function hideModal(el) {
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleString('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function openWishDetail(wish, orderNum) {
+      currentDetailWish = wish;
+      const color = FANDOM_COLORS[wish.fandom] || '#89CFF0';
+      document.getElementById('detailStarOrb').style.background = color;
+      document.getElementById('detailStarOrb').style.boxShadow = `0 0 24px ${color}88`;
+      document.getElementById('detailSender').textContent = wish.sender;
+
+      const badge = document.getElementById('detailFandomBadge');
+      badge.textContent = wish.fandom;
+      badge.style.background = `${color}26`;
+      badge.style.color = color;
+      badge.style.border = `1px solid ${color}66`;
+
+      document.getElementById('detailMessage').textContent = wish.message;
+      document.getElementById('detailStarOrder').textContent = `Ngôi sao #${orderNum}`;
+      document.getElementById('detailTimestamp').textContent = formatDate(wish.createdAt);
+
+      const ownerActions = document.getElementById('detailOwnerActions');
+      const deleteTrigger = document.getElementById('deleteStarTriggerBtn');
+      const confirmBox = document.getElementById('deleteStarConfirmBox');
+      if (wish.ownerId && wish.ownerId === currentClientId) {
+        ownerActions.classList.remove('hidden');
+        deleteTrigger.classList.remove('hidden');
+        confirmBox.classList.add('hidden');
+      } else {
+        ownerActions.classList.add('hidden');
+      }
+
+      showModal(wishDetailModal);
+    }
+
+    document.getElementById('deleteStarTriggerBtn').addEventListener('click', () => {
+      document.getElementById('deleteStarTriggerBtn').classList.add('hidden');
+      document.getElementById('deleteStarConfirmBox').classList.remove('hidden');
+    });
+
+    document.getElementById('cancelDeleteStarBtn').addEventListener('click', () => {
+      document.getElementById('deleteStarConfirmBox').classList.add('hidden');
+      document.getElementById('deleteStarTriggerBtn').classList.remove('hidden');
+    });
+
+    document.getElementById('confirmDeleteStarBtn').addEventListener('click', () => {
+      if (!currentDetailWish || currentDetailWish.ownerId !== currentClientId) return;
+      const deletedId = currentDetailWish.id;
+      wishes = wishes.filter((w) => w.id !== deletedId);
+      saveWishes();
+      window.__constelleonCloudDeleteWish?.(deletedId);
+      layoutLitStars();
+      updateStarCounter();
+      hoveredStar = null;
+      currentDetailWish = null;
+      hideModal(wishDetailModal);
+      showToast('Đã xóa ngôi sao của bạn.');
+    });
+
+    document.getElementById('closeWishDetailBtn').addEventListener('click', () => hideModal(wishDetailModal));
+    wishDetailModal.addEventListener('click', (e) => {
+      if (e.target === wishDetailModal) hideModal(wishDetailModal);
+    });
+
+    document.getElementById('openWishFormBtn').addEventListener('click', () => showModal(wishFormModal));
+    document.getElementById('closeWishFormBtn').addEventListener('click', () => hideModal(wishFormModal));
+    wishFormModal.addEventListener('click', (e) => {
+      if (e.target === wishFormModal) hideModal(wishFormModal);
+    });
+
+    document.getElementById('openMemoryFormBtn').addEventListener('click', () => showModal(memoryFormModal));
+    document.getElementById('openMemoryEmptyBtn').addEventListener('click', () => showModal(memoryFormModal));
+    document.getElementById('closeMemoryFormBtn').addEventListener('click', () => {
+      stopRecordingIfActive();
+      hideModal(memoryFormModal);
+    });
+    memoryFormModal.addEventListener('click', (e) => {
+      if (e.target === memoryFormModal) {
+        stopRecordingIfActive();
+        hideModal(memoryFormModal);
+      }
+    });
+
+    document.getElementById('wishForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sender = document.getElementById('wishName').value.trim();
+      const fandom = wishes.length % 2 === 0 ? 'RIZER' : 'Thái Tử Phi';
+      const message = document.getElementById('wishMessage').value.trim();
+      if (!sender || !message) return;
+
+      const newWish = {
+        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        ownerId: currentClientId,
+        sender,
+        fandom,
+        message,
+        createdAt: new Date().toISOString()
+      };
+
+      wishes.push(newWish);
+      newStarPulses[newWish.id] = 1.0;
+      saveWishes();
+      window.__constelleonCloudPushWish?.(newWish);
+      layoutLitStars();
+      updateStarCounter();
+
+      e.target.reset();
+      hideModal(wishFormModal);
+      showToast('✦ Đã thắp sáng ngôi sao của bạn lên bầu trời!');
+    });
+
+    function clearPendingMedia() {
+      if (pendingMedia && pendingMedia.previewUrl) URL.revokeObjectURL(pendingMedia.previewUrl);
+      pendingMedia = null;
+      document.getElementById('mediaImageInput').value = '';
+      document.getElementById('mediaVideoInput').value = '';
+      document.getElementById('mediaAudioInput').value = '';
+      document.getElementById('mediaPreviewContent').innerHTML = '';
+      document.getElementById('mediaPreviewWrap').classList.add('hidden');
+    }
+
+    function setPendingMedia(type, blob, name) {
+      clearPendingMedia();
+      const previewUrl = URL.createObjectURL(blob);
+      pendingMedia = { type, blob, name, previewUrl };
+
+      const wrap = document.getElementById('mediaPreviewWrap');
+      const content = document.getElementById('mediaPreviewContent');
+      wrap.classList.remove('hidden');
+
+      if (type === 'image') {
+        content.innerHTML = `<img src="${previewUrl}" alt="Xem trước ảnh" class="max-h-44 rounded-xl object-contain" />`;
+      } else if (type === 'video') {
+        content.innerHTML = `<video src="${previewUrl}" controls class="w-full max-h-48 rounded-xl bg-black"></video>`;
+      } else if (type === 'audio') {
+        content.innerHTML = `
+          <div class="w-full px-1 py-1">
+            <div class="text-[11px] text-sky-100/80 mb-1.5 truncate pr-6">${escapeHtml(name || 'Voice message')}</div>
+            <audio src="${previewUrl}" controls class="w-full h-9"></audio>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById('mediaImageInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) setPendingMedia('image', file, file.name);
+    });
+    document.getElementById('mediaVideoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) setPendingMedia('video', file, file.name);
+    });
+    document.getElementById('mediaAudioInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) setPendingMedia('audio', file, file.name);
+    });
+    document.getElementById('clearMediaBtn').addEventListener('click', clearPendingMedia);
+
+    function stopRecordingIfActive() {
+      if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      clearInterval(recordTimerInterval);
+      isRecording = false;
+      const dot = document.getElementById('recordDot');
+      const label = document.getElementById('recordBtnLabel');
+      if (dot) dot.classList.remove('animate-ping');
+      if (label) label.textContent = 'Ghi âm trực tiếp bằng micro';
+    }
+
+    document.getElementById('recordVoiceBtn').addEventListener('click', async () => {
+      if (isRecording) {
+        stopRecordingIfActive();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showToast('Trình duyệt không hỗ trợ ghi âm trực tiếp.');
+        return;
+      }
+      try {
+        recordStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(recordStream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          if (recordStream) {
+            recordStream.getTracks().forEach((t) => t.stop());
+            recordStream = null;
+          }
+          setPendingMedia('audio', blob, 'Bản ghi âm ' + new Date().toLocaleTimeString('vi-VN'));
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        recordStartTime = Date.now();
+        document.getElementById('recordDot').classList.add('animate-ping');
+        const label = document.getElementById('recordBtnLabel');
+        label.textContent = 'Đang ghi âm (0:00) · Bấm để dừng';
+
+        clearInterval(recordTimerInterval);
+        recordTimerInterval = setInterval(() => {
+          const secs = Math.floor((Date.now() - recordStartTime) / 1000);
+          const m = Math.floor(secs / 60);
+          const s = String(secs % 60).padStart(2, '0');
+          label.textContent = `Đang ghi âm (${m}:${s}) · Bấm để dừng`;
+        }, 500);
+      } catch {
+        showToast('Không thể truy cập micro. Vui lòng cấp quyền ghi âm.');
+      }
+    });
+
+    document.getElementById('memoryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isRecording) {
+        showToast('Vui lòng dừng ghi âm trước khi lưu.');
+        return;
+      }
+      const sender = document.getElementById('memoryName').value.trim();
+      const fandom = memories.length % 2 === 0 ? 'RIZER' : 'Thái Tử Phi';
+      const message = document.getElementById('memoryMessage').value.trim();
+      if (!sender || !message) return;
+
+      const newMemory = {
+        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        ownerId: currentClientId,
+        sender,
+        fandom,
+        message,
+        createdAt: new Date().toISOString(),
+        mediaType: pendingMedia ? pendingMedia.type : null,
+        mediaBlob: pendingMedia ? pendingMedia.blob : null,
+        mediaName: pendingMedia ? pendingMedia.name : null
+      };
+
+      await dbPutMemory(newMemory);
+      memories.unshift(newMemory);
+      renderLoveGrid();
+
+      clearPendingMedia();
+      e.target.reset();
+      hideModal(memoryFormModal);
+      showToast('♥ Kỷ niệm của bạn đã được lưu lại!');
+    });
+
+    const imageLightboxModal = document.getElementById('imageLightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      imageLightboxModal.classList.add('hidden');
+      imageLightboxModal.classList.remove('flex');
+      lightboxImg.src = '';
+    });
+    imageLightboxModal.addEventListener('click', (e) => {
+      if (e.target === imageLightboxModal) {
+        imageLightboxModal.classList.add('hidden');
+        imageLightboxModal.classList.remove('flex');
+        lightboxImg.src = '';
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderLoveGrid() {
+      const emptyState = document.getElementById('loveEmptyState');
+      const grid = document.getElementById('loveGrid');
+
+      activeCardObjectUrls.forEach((u) => URL.revokeObjectURL(u));
+      activeCardObjectUrls = [];
+
+      if (memories.length === 0) {
+        emptyState.classList.remove('hidden');
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.classList.remove('hidden');
+      grid.innerHTML = memories.map((m) => {
+        const color = FANDOM_COLORS[m.fandom] || '#89CFF0';
+        const isOwner = m.ownerId && m.ownerId === currentClientId;
+        let mediaHtml = '';
+
+        if (m.mediaBlob && m.mediaType) {
+          const url = URL.createObjectURL(m.mediaBlob);
+          activeCardObjectUrls.push(url);
+          if (m.mediaType === 'image') {
+            mediaHtml = `<div class="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-black/20"><img src="${url}" alt="Ảnh kỷ niệm" data-lightbox="${url}" class="w-full max-h-60 object-cover cursor-zoom-in hover:scale-[1.02] transition" /></div>`;
+          } else if (m.mediaType === 'video') {
+            mediaHtml = `<div class="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-black"><video src="${url}" controls class="w-full max-h-60"></video></div>`;
+          } else if (m.mediaType === 'audio') {
+            mediaHtml = `<div class="mt-3 rounded-2xl border border-white/10 bg-white/5 p-2.5"><div class="text-[10px] text-slate-300 mb-1 truncate">${escapeHtml(m.mediaName || 'Voice message')}</div><audio src="${url}" controls class="w-full h-9"></audio></div>`;
+          }
+        }
+
+        return `
+          <article class="glass-panel rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-white/25 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-semibold text-sm text-white truncate">${escapeHtml(m.sender)}</span>
+                <span class="shrink-0 text-[10px] px-2.5 py-0.5 rounded-full font-medium" style="background:${color}22;color:${color};border:1px solid ${color}55;">${escapeHtml(m.fandom)}</span>
+              </div>
+              <p class="text-sm leading-relaxed text-slate-200 whitespace-pre-line">${escapeHtml(m.message)}</p>
+              ${mediaHtml}
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 pt-2 border-t border-white/10">
+              <span>${formatDate(m.createdAt)}</span>
+              ${isOwner ? `<button type="button" data-delete-memory="${escapeHtml(m.id)}" class="text-rose-300/80 hover:text-rose-200 transition font-medium">Xóa</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-lightbox]').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.getAttribute('data-lightbox');
+          imageLightboxModal.classList.remove('hidden');
+          imageLightboxModal.classList.add('flex');
+        });
+      });
+
+      grid.querySelectorAll('[data-delete-memory]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-delete-memory');
+          const target = memories.find((x) => x.id === id);
+          if (!target || target.ownerId !== currentClientId) return;
+          await dbDeleteMemory(id);
+          memories = memories.filter((x) => x.id !== id);
+          renderLoveGrid();
+          showToast('Đã xóa kỷ niệm của bạn.');
+        });
+      });
+    }
+
+    const tabShine = document.getElementById('tabShine');
+    const tabLove = document.getElementById('tabLove');
+    const shineSection = document.getElementById('shineSection');
+    const loveSection = document.getElementById('loveSection');
+
+    if (tabShine && tabLove && shineSection && loveSection) {
+      tabShine.addEventListener('click', () => {
+        activeTab = 'shine';
+        tabShine.classList.add('active');
+        tabLove.classList.remove('active');
+        shineSection.classList.remove('hidden');
+        loveSection.classList.add('hidden');
+        setTimeout(resizeCanvas, 20);
+      });
+
+      tabLove.addEventListener('click', () => {
+        activeTab = 'love';
+        tabLove.classList.add('active');
+        tabShine.classList.remove('active');
+        loveSection.classList.remove('hidden');
+        shineSection.classList.add('hidden');
+        tooltip.classList.add('hidden');
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2800);
+    }
+
+    /*************************************************************************
+     * 6. LIVE COUNTDOWN TIMER
+     *************************************************************************/
+    function updateCountdown() {
+      const diff = Math.max(0, TARGET_TIME - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const elDays = document.getElementById('cdDays');
+      const elHours = document.getElementById('cdHours');
+      const elMinutes = document.getElementById('cdMinutes');
+      const elSeconds = document.getElementById('cdSeconds');
+      if (elDays) elDays.textContent = String(days).padStart(2, '0');
+      if (elHours) elHours.textContent = String(hours).padStart(2, '0');
+      if (elMinutes) elMinutes.textContent = String(mins).padStart(2, '0');
+      if (elSeconds) elSeconds.textContent = String(secs).padStart(2, '0');
+    }
+
+    /*************************************************************************
+     * 7. AMBIENT COSMIC AUDIO
+     *************************************************************************/
+    const bgMusicEl = document.getElementById('bgMusic');
+    const bgMusicFileInput = document.getElementById('bgMusicFileInput');
+    const bgMusicFileInputMobile = document.getElementById('bgMusicFileInputMobile');
+    const BG_MUSIC_DB_KEY = 'custom_bg_music';
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+    let chimeTimer = null;
+    let hasCustomMusic = false;
+    let customMusicObjectUrl = null;
+
+    async function loadSavedBgMusic() {
+      if (sharedConfig.musicUrl) {
+        bgMusicEl.src = sharedConfig.musicUrl;
+        hasCustomMusic = true;
+      }
+      try {
+        const db = await openLoveDB();
+        const record = await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(BG_MUSIC_DB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+        if (record && record.mediaBlob && !sharedConfig.musicUrl) {
+          if (customMusicObjectUrl) URL.revokeObjectURL(customMusicObjectUrl);
+          customMusicObjectUrl = URL.createObjectURL(record.mediaBlob);
+          bgMusicEl.src = customMusicObjectUrl;
+          hasCustomMusic = true;
+        }
+      } catch {}
+    }
+
+    async function handleBgMusicFile(file) {
+      if (!file) return;
+      try {
+        const db = await openLoveDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ id: BG_MUSIC_DB_KEY, mediaBlob: file, name: file.name, createdAt: new Date().toISOString() });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        if (customMusicObjectUrl) URL.revokeObjectURL(customMusicObjectUrl);
+        customMusicObjectUrl = URL.createObjectURL(file);
+        bgMusicEl.src = customMusicObjectUrl;
+        hasCustomMusic = true;
+        updateSharedConfig({ musicName: file.name, audioEnabled: true });
+        stopSynthAudio();
+        await bgMusicEl.play();
+        isPlaying = true;
+        updateAudioIcons();
+        showToast('Đã đặt làm nhạc nền: ' + file.name);
+      } catch {
+        showToast('Không thể phát file nhạc này.');
+      }
+    }
+
+    if (bgMusicFileInput) bgMusicFileInput.addEventListener('change', (e) => handleBgMusicFile(e.target.files[0]));
+    if (bgMusicFileInputMobile) bgMusicFileInputMobile.addEventListener('change', (e) => handleBgMusicFile(e.target.files[0]));
+
+    function startSynthAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.001;
+        masterGain.connect(audioCtx.destination);
+
+        [130.81, 196.0, 246.94, 293.66].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = f;
+          oscGain.gain.value = 0.032;
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+        });
+      }
+
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.32, audioCtx.currentTime + 1.2);
+
+      const chimeNotes = [523.25, 587.33, 659.25, 783.99, 987.77, 1046.5];
+      clearInterval(chimeTimer);
+      chimeTimer = setInterval(() => {
+        if (!isPlaying || !audioCtx) return;
+        const note = chimeNotes[Math.floor(Math.random() * chimeNotes.length)];
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = note;
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.8);
+        osc.connect(g);
+        osc.connect(masterGain);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 2.9);
+      }, 2600);
+    }
+
+    function stopSynthAudio() {
+      if (audioCtx && masterGain) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+      }
+      clearInterval(chimeTimer);
+    }
+
+    function startAmbientAudio() {
+      if (hasCustomMusic && bgMusicEl.src) {
+        bgMusicEl.play().then(() => {
+          isPlaying = true;
+          updateAudioIcons();
+        }).catch(() => {
+          startSynthAudio();
+          isPlaying = true;
+          updateAudioIcons();
+        });
+        return;
+      }
+      startSynthAudio();
+      isPlaying = true;
+      updateAudioIcons();
+    }
+
+    function stopAmbientAudio() {
+      bgMusicEl.pause();
+      stopSynthAudio();
+      isPlaying = false;
+      updateAudioIcons();
+    }
+
+    function toggleAudio() {
+      if (isPlaying) {
+        stopAmbientAudio();
+        updateSharedConfig({ audioEnabled: false });
+      } else {
+        startAmbientAudio();
+        updateSharedConfig({ audioEnabled: true });
+      }
+    }
+
+    function updateAudioIcons() {
+      document.querySelectorAll('.wave-on').forEach((el) => el.classList.toggle('hidden', !isPlaying));
+      document.querySelectorAll('.wave-off').forEach((el) => el.classList.toggle('hidden', isPlaying));
+    }
+
+    const audioToggleDesktop = document.getElementById('audioToggleDesktop');
+    if (audioToggleDesktop) audioToggleDesktop.addEventListener('click', toggleAudio);
+    const audioToggleMobile = document.getElementById('audioToggleMobile');
+    if (audioToggleMobile) audioToggleMobile.addEventListener('click', toggleAudio);
+
+    window.addEventListener('pointerdown', () => {
+      if (!isPlaying && (sharedConfig.audioEnabled || (hasCustomMusic && bgMusicEl.src))) {
+        startAmbientAudio();
+      }
+    }, { once: true });
+
+    /*************************************************************************
+     * 8. INIT
+     *************************************************************************/
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      loadLocalConfig();
+      camera.targetX = Number(sharedConfig.defaultCamera?.x) || 0;
+      camera.targetY = Number(sharedConfig.defaultCamera?.y) || 0;
+      resizeCanvas();
+      loadData();
+      loadSavedBgMusic();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      requestAnimationFrame(render);
+    });
+  </script>
+</body>
+</html>
