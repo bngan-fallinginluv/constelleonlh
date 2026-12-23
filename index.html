@@ -1989,8 +1989,13 @@
     let customMusicObjectUrl = null;
     const BGM_CANDIDATES = [
       './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3',
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k%20.mp3',
-      './bgm.mp3'
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CHẲNG-THỂ-GIỮ-EM-LẠI-OFFICIAL-MUSIC-VIDEO_008_128k.mp3',
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.m4a',
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CHẲNG-THỂ-GIỮ-EM-LẠI-OFFICIAL-MUSIC-VIDEO_008_128k.m4a',
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.webm',
+      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k',
+      './bgm.mp3',
+      './bgm.m4a'
     ];
     let bgmCandidateIdx = 0;
 
@@ -2000,20 +2005,9 @@
       bgMusicEl.load();
     }
 
-    bgMusicEl.addEventListener('error', () => {
-      if (bgMusicEl.src && bgMusicEl.src.startsWith('blob:')) return;
-      bgmCandidateIdx += 1;
-      if (bgmCandidateIdx < BGM_CANDIDATES.length) {
-        applyAudioSrc(BGM_CANDIDATES[bgmCandidateIdx]);
-      } else {
-        isPlaying = false;
-        updateAudioIcons();
-      }
-    });
-
     async function loadSavedBgMusic() {
       bgmCandidateIdx = 0;
-      if (sharedConfig.musicUrl) {
+      if (sharedConfig.musicUrl && /^https?:\/\//.test(sharedConfig.musicUrl)) {
         applyAudioSrc(sharedConfig.musicUrl);
         hasCustomMusic = true;
       } else {
@@ -2108,8 +2102,22 @@
         updateAudioIcons();
       });
       bgMusicEl.addEventListener('error', () => {
-        isPlaying = false;
-        updateAudioIcons();
+        if (bgMusicEl.src && bgMusicEl.src.startsWith('blob:')) {
+          isPlaying = false;
+          updateAudioIcons();
+          return;
+        }
+        bgmCandidateIdx += 1;
+        if (bgmCandidateIdx < BGM_CANDIDATES.length) {
+          applyAudioSrc(BGM_CANDIDATES[bgmCandidateIdx]);
+          if (sharedConfig.audioEnabled) {
+            bgMusicEl.play().catch(() => {});
+          }
+        } else {
+          isPlaying = false;
+          updateAudioIcons();
+          console.warn('Không tìm thấy file nhạc nào trong BGM_CANDIDATES.');
+        }
       });
     }
 
