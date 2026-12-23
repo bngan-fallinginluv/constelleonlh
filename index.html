@@ -6,10 +6,10 @@
   <title>CONSTELLEON — BORN TO SHINE</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Be Vietnam Pro & Playfair Display (full Vietnamese support) -->
+  <!-- Google Fonts: Be Vietnam Pro, Playfair Display & Great Vibes (thư pháp) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #040814;
@@ -38,24 +38,32 @@
       font-family: 'Playfair Display', Georgia, serif;
     }
 
-    * {
-      box-sizing: border-box;
+    .font-calligraphy {
+      font-family: 'Great Vibes', 'Playfair Display', cursive;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(ellipse at 20% 10%, rgba(137, 207, 240, 0.12), transparent 45%),
-                  radial-gradient(ellipse at 82% 18%, rgba(255, 182, 193, 0.11), transparent 45%),
-                  linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #050a18 100%);
-      color: #f8fafc;
-      overflow-x: hidden;
+    /* Intro splash overlay */
+    #introSplash {
+      background: radial-gradient(ellipse at 50% 42%, rgba(255, 244, 194, 0.10), transparent 55%),
+                  linear-gradient(180deg, #030712 0%, #071024 60%, #030712 100%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
     }
 
-    .font-display {
-      font-family: 'Cinzel', serif;
+    #introSplash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      animation: blinkCursor 0.9s infinite;
     }
 
     /* Frosted glass styling */
@@ -172,6 +180,32 @@
   </style>
 </head>
 <body class="relative min-h-screen flex flex-col selection:bg-sky-300/30 selection:text-white">
+  <!-- Intro Calligraphy Overlay -->
+  <div
+    id="introSplash"
+    role="button"
+    tabindex="0"
+    aria-label="Vào bầu trời constelLEON"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none"
+  >
+    <div class="flex flex-col items-center justify-center gap-4 max-w-2xl">
+      <div class="font-display text-2xl sm:text-4xl md:text-5xl leading-snug text-[#FFF4C2] drop-shadow-[0_0_28px_rgba(255,244,194,0.45)] px-2">
+        A little gift for Uprize Leon and Rizer, Thai Tu phi
+      </div>
+      <div class="w-28 h-px bg-gradient-to-r from-transparent via-[#FFF4C2]/60 to-transparent"></div>
+      <p class="text-sm sm:text-base tracking-[0.18em] text-sky-100/90 min-h-[1.75rem] flex items-center justify-center">
+        <span id="introTypedText"></span><span class="typing-cursor text-[#FFF4C2]">|</span>
+      </p>
+      <button
+        id="enterSkyBtn"
+        type="button"
+        class="mt-2 glass-pill rounded-full px-6 py-2.5 text-xs sm:text-sm tracking-[0.22em] uppercase text-[#FFF4C2] hover:bg-white/15 transition"
+      >
+        Chạm để vào bầu trời
+      </button>
+    </div>
+  </div>
+
   <!-- Ambient Nebula Glows -->
   <div class="nebula nebula-blue"></div>
   <div class="nebula nebula-pink"></div>
@@ -1990,12 +2024,51 @@
     };
 
     // Init
+    let introTypingTimer = null;
+    function startIntroTyping() {
+      const target = document.getElementById('introTypedText');
+      if (!target) return;
+      const phrase = 'Thank you for coming';
+      let idx = 0;
+      target.textContent = '';
+      clearInterval(introTypingTimer);
+      introTypingTimer = setInterval(() => {
+        idx++;
+        target.textContent = phrase.slice(0, idx);
+        if (idx >= phrase.length) {
+          clearInterval(introTypingTimer);
+        }
+      }, 95);
+    }
+
+    function dismissIntroSplash() {
+      const splash = document.getElementById('introSplash');
+      if (!splash || splash.classList.contains('is-hidden')) return;
+      clearInterval(introTypingTimer);
+      splash.classList.add('is-hidden');
+      ensureBgMusicSrc();
+      bgMusicEl?.play().catch(() => {});
+    }
+
+    document.getElementById('introSplash')?.addEventListener('click', dismissIntroSplash);
+    document.getElementById('enterSkyBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissIntroSplash();
+    });
+    document.getElementById('introSplash')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        dismissIntroSplash();
+      }
+    });
+
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('load', async () => {
       loadLocalConfig();
       loadLocalWishes();
       memories = await dbGetAllMemories();
       applyLanguage();
+      startIntroTyping();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       resizeCanvas();
