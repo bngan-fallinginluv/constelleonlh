@@ -6,16 +6,36 @@
   <title>CONSTELLEON — BORN TO SHINE</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Cinzel for editorial celestial look -->
+  <!-- Google Fonts: Be Vietnam Pro & Playfair Display (full Vietnamese support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #040814;
       --bg-mid: #0a1428;
       --rizer: #89CFF0;
       --ttp: #FFB6C1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at 20% 10%, rgba(137, 207, 240, 0.12), transparent 45%),
+                  radial-gradient(ellipse at 82% 18%, rgba(255, 182, 193, 0.11), transparent 45%),
+                  linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #050a18 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
     }
 
     * {
@@ -296,77 +316,64 @@
           id="starTooltip"
           class="pointer-events-none fixed z-30 hidden glass-panel rounded-xl px-3 py-2 max-w-[220px] text-xs shadow-2xl"
         >
-          <div class="flex items-center gap-1.5 mb-0.5">
+          <div class="flex items-center gap-1.5">
             <span id="tooltipDot" class="w-2 h-2 rounded-full"></span>
             <span id="tooltipName" class="font-semibold text-white truncate"></span>
           </div>
-          <p id="tooltipFandom" class="text-[10px] tracking-wider uppercase opacity-80"></p>
         </div>
       </div>
 
-      <!-- Floating Primary Action Button -->
-      <div class="fixed bottom-6 inset-x-0 z-20 flex justify-center px-4 pointer-events-none">
+      <!-- Bottom CTA over canvas -->
+      <div class="relative z-10 w-full pb-6 pt-2 flex justify-center pointer-events-none">
         <button
           id="openWishFormBtn"
           type="button"
-          class="btn-shine pointer-events-auto rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide inline-flex items-center gap-2.5"
+          data-i18n="lightStarBtn"
+          class="btn-shine pointer-events-auto rounded-full px-7 py-3 text-sm font-semibold tracking-wide"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l2.6 6.8L22 10l-5.6 4.7L18 22l-6-3.8L6 22l1.6-7.3L2 10l7.4-1.2L12 2z" />
-          </svg>
-          <span data-i18n="lightStarBtn">Thắp sáng ngôi sao</span>
+          Thắp sáng ngôi sao
         </button>
       </div>
     </section>
 
-    <!-- LOVE TAB: Fan Memory Board -->
-    <section id="loveSection" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <h2 class="font-display text-2xl sm:text-3xl tracking-[0.14em] text-white">LOVE</h2>
-          <p data-i18n-html="loveSubtitle" class="text-sm text-sky-100/75 mt-1">
-            Nơi lưu giữ những kỷ niệm, mẩu chuyện nhỏ và tình cảm dành cho <span class="text-white font-medium">UPRIZE LEON</span>.
-          </p>
-        </div>
-
+    <!-- LOVE TAB: Memory Board -->
+    <section id="loveSection" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 flex-1 flex flex-col">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <p data-i18n-html="loveSubtitle" class="text-sm text-sky-100/80 max-w-2xl">
+          Nơi lưu giữ những kỷ niệm, mẩu chuyện nhỏ và tình cảm dành cho <span class="text-white font-medium">UPRIZE LEON</span>.
+        </p>
         <button
           id="openMemoryFormBtn"
           type="button"
-          class="btn-shine rounded-full px-6 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2 self-start sm:self-auto"
+          data-i18n="sendMemoryBtn"
+          class="btn-shine shrink-0 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold tracking-wide"
         >
-          <span>✦</span>
-          <span data-i18n="sendMemoryBtn">Gửi kỷ niệm</span>
+          Gửi kỷ niệm
         </button>
       </div>
 
-      <!-- Empty State -->
-      <div id="loveEmptyState" class="glass-panel rounded-3xl p-10 sm:p-14 text-center max-w-xl mx-auto mt-6">
-        <div class="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-[#89CFF0]/20 to-[#FFB6C1]/20 border border-white/15">
-          <svg class="w-5 h-5 text-pink-200" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </div>
-        <h3 data-i18n="loveEmptyTitle" class="text-lg font-medium text-white mb-2">Chưa có kỷ niệm nào được chia sẻ</h3>
-        <p data-i18n="loveEmptyDesc" class="text-sm text-slate-300/80 leading-relaxed mb-6">
+      <div id="loveEmptyState" class="glass-panel rounded-3xl p-8 sm:p-12 text-center max-w-xl mx-auto my-auto">
+        <div class="w-12 h-12 rounded-2xl bg-white/10 mx-auto mb-4 flex items-center justify-center text-xl text-[#FFF4C2]">♥</div>
+        <h2 data-i18n="loveEmptyTitle" class="font-display text-lg sm:text-xl text-white mb-2">Chưa có kỷ niệm nào được chia sẻ</h2>
+        <p data-i18n="loveEmptyDesc" class="text-xs sm:text-sm text-slate-300/80 leading-relaxed mb-6">
           Hãy là người đầu tiên viết lại một khoảnh khắc đáng nhớ hoặc lời nhắn gửi yêu thương đến Leon nhân dịp sinh nhật sắp tới.
         </p>
         <button
           id="openMemoryEmptyBtn"
           type="button"
           data-i18n="loveFirstMemoryBtn"
-          class="glass-pill hover:bg-white/15 transition rounded-full px-5 py-2.5 text-xs font-medium tracking-wide text-white"
+          class="btn-shine rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold tracking-wide"
         >
           Gửi kỷ niệm đầu tiên
         </button>
       </div>
 
-      <!-- Memory Card Grid -->
-      <div id="loveGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="loveGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
   </main>
 
-  <!-- Wish Detail Modal (Clicking a lit star) -->
-  <div id="wishDetailModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#020612]/70 backdrop-blur-sm modal-backdrop">
+  <!-- Wish Detail Modal (SHINE) -->
+  <div id="wishDetailModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#020612]/75 backdrop-blur-sm modal-backdrop">
     <div class="glass-panel modal-card rounded-3xl w-full max-w-md p-6 sm:p-7 relative">
       <button
         id="closeWishDetailBtn"
@@ -377,44 +384,40 @@
         ✕
       </button>
 
-      <div class="flex items-center gap-3 mb-4">
-        <div id="detailStarOrb" class="w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
-          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l2.6 6.8L22 10l-5.6 4.7L18 22l-6-3.8L6 22l1.6-7.3L2 10l7.4-1.2L12 2z" />
-          </svg>
+      <div class="flex items-center gap-3.5 mb-5 pr-8">
+        <div id="detailStarOrb" class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center text-slate-900 font-bold text-base">
+          ★
         </div>
-        <div>
-          <h3 id="detailSender" class="text-base font-semibold text-white"></h3>
-          <span id="detailFandomBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium mt-0.5"></span>
+        <div class="min-w-0">
+          <h3 id="detailSender" class="text-base font-semibold text-white truncate"></h3>
         </div>
       </div>
 
-      <p id="detailMessage" class="text-sm sm:text-[15px] leading-relaxed text-slate-100 whitespace-pre-line bg-white/5 border border-white/10 rounded-2xl p-4"></p>
+      <p id="detailMessage" class="text-sm sm:text-[15px] leading-relaxed text-slate-100 whitespace-pre-line bg-white/5 border border-white/10 rounded-2xl p-4 mb-4"></p>
 
-      <div class="mt-4 flex items-center justify-between text-[11px] text-slate-400">
-        <span id="detailStarOrder"></span>
+      <div class="flex items-center justify-between text-[11px] text-slate-300/80 mb-4">
+        <span id="detailStarOrder">Ngôi sao #1</span>
         <span id="detailTimestamp"></span>
       </div>
 
-      <!-- Delete Own Star Action (Only visible if star.ownerId === currentClientId) -->
-      <div id="detailOwnerActions" class="hidden mt-4 pt-4 border-t border-white/10">
+      <div id="detailOwnerActions" class="hidden pt-4 border-t border-white/10">
         <button
           id="deleteStarTriggerBtn"
           type="button"
           data-i18n="deleteOwnStar"
-          class="w-full rounded-2xl border border-rose-400/35 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-xs font-medium py-2.5 transition"
+          class="w-full rounded-2xl border border-rose-400/40 bg-rose-500/15 hover:bg-rose-500/25 py-2.5 text-xs font-semibold text-rose-100 transition"
         >
           Xóa ngôi sao của bạn
         </button>
 
-        <div id="deleteStarConfirmBox" class="hidden flex items-center justify-between gap-2 bg-rose-500/10 border border-rose-400/30 rounded-2xl p-2.5">
-          <span data-i18n="deleteStarConfirm" class="text-xs text-rose-100 pl-1.5">Chắc chắn xóa ngôi sao này?</span>
-          <div class="flex items-center gap-1.5 shrink-0">
+        <div id="deleteStarConfirmBox" class="hidden space-y-2.5">
+          <p data-i18n="deleteStarConfirm" class="text-xs text-center text-rose-100">Chắc chắn xóa ngôi sao này?</p>
+          <div class="grid grid-cols-2 gap-2">
             <button
               id="cancelDeleteStarBtn"
               type="button"
               data-i18n="cancel"
-              class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] text-white transition"
+              class="rounded-2xl bg-white/10 hover:bg-white/20 py-2 text-xs font-medium text-white transition"
             >
               Hủy
             </button>
@@ -422,7 +425,7 @@
               id="confirmDeleteStarBtn"
               type="button"
               data-i18n="delete"
-              class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-[11px] font-medium text-white transition"
+              class="rounded-2xl bg-rose-500/80 hover:bg-rose-500 py-2 text-xs font-semibold text-white transition"
             >
               Xóa
             </button>
@@ -722,9 +725,11 @@
     const LANG_KEY = 'constelleon_lang';
 
     const TARGET_TIME = new Date('2027-01-22T00:00:00+07:00').getTime();
+    const STAR_COLOR = '#FFF4C2';
+    const STAR_CORE_COLOR = '#FFFFFF';
     const FANDOM_COLORS = {
-      'RIZER': '#89CFF0',
-      'Thái Tử Phi': '#FFB6C1'
+      'RIZER': STAR_COLOR,
+      'Thái Tử Phi': STAR_COLOR
     };
 
     const IDB_NAME = 'constelleon_love_db_v1';
@@ -999,6 +1004,9 @@
     let dpr = 1;
     let bgStars = [];
     let decoStars = [];
+    let stardustMotes = [];
+    let shootingStars = [];
+    let nextShootingStarAt = 0;
     let letterNodes = [];
     let letterSegments = [];
     let litStars = [];
@@ -1054,117 +1062,169 @@
     };
 
     function initBgStars() {
-      const count = Math.min(220, Math.max(80, Math.floor((canvasW * canvasH) / 6800)));
+      const count = Math.min(280, Math.max(110, Math.floor((canvasW * canvasH) / 5200)));
       bgStars = [];
       for (let i = 0; i < count; i++) {
         bgStars.push({
           x: Math.random() * canvasW,
           y: Math.random() * canvasH,
-          r: 0.5 + Math.random() * 1.35,
-          alpha: 0.25 + Math.random() * 0.65,
-          speed: 0.0012 + Math.random() * 0.0028,
+          r: 0.45 + Math.random() * 1.45,
+          alpha: 0.22 + Math.random() * 0.72,
+          speed: 0.001 + Math.random() * 0.003,
           phase: Math.random() * Math.PI * 2
         });
       }
 
-      // Sao trang trí 4 cánh / phát sáng nhẹ (RIZER xanh & Thái Tử Phi hồng)
-      const decoCount = Math.min(44, Math.max(18, Math.floor((canvasW * canvasH) / 34000)));
+      // Sao trang trí 4 cánh / phát sáng nhẹ (trắng mờ tinh tế)
+      const decoCount = Math.min(54, Math.max(22, Math.floor((canvasW * canvasH) / 28000)));
       decoStars = [];
-      const palette = ['#89CFF0', '#FFB6C1', '#E2F1FF'];
       for (let i = 0; i < decoCount; i++) {
         decoStars.push({
           x: Math.random() * canvasW,
           y: Math.random() * canvasH,
-          size: 2.3 + Math.random() * 3.6,
-          color: palette[i % palette.length],
-          alpha: 0.34 + Math.random() * 0.5,
-          speed: 0.0015 + Math.random() * 0.0025,
+          size: 2.0 + Math.random() * 3.8,
+          color: '#FFFFFF',
+          alpha: 0.26 + Math.random() * 0.46,
+          speed: 0.0012 + Math.random() * 0.0024,
           phase: Math.random() * Math.PI * 2,
-          parallax: 0.35 + Math.random() * 0.35
+          parallax: 0.3 + Math.random() * 0.4
         });
       }
+
+      // Bụi sao lơ lửng trôi chậm tạo chiều sâu cho bầu trời
+      const moteCount = Math.min(48, Math.max(20, Math.floor((canvasW * canvasH) / 30000)));
+      stardustMotes = [];
+      for (let i = 0; i < moteCount; i++) {
+        stardustMotes.push({
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.04 - Math.random() * 0.12,
+          r: 0.8 + Math.random() * 1.8,
+          alpha: 0.14 + Math.random() * 0.28,
+          phase: Math.random() * Math.PI * 2,
+          parallax: 0.18 + Math.random() * 0.28
+        });
+      }
+    }
+
+    function spawnShootingStar(time) {
+      const startX = canvasW * (0.12 + Math.random() * 0.75);
+      const startY = Math.random() * canvasH * 0.38;
+      const angle = (Math.PI / 5) + Math.random() * 0.22;
+      const speed = 7 + Math.random() * 4.5;
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 95 + Math.random() * 80,
+        life: 1,
+        decay: 0.014 + Math.random() * 0.009
+      });
+      nextShootingStarAt = time + 3600 + Math.random() * 5200;
+    }
+
+    function drawSkyAtmosphere(time) {
+      // Dải cực quang / tinh vân mờ chuyển động nhẹ
+      ctx.save();
+      const waveX = Math.sin(time * 0.00022) * canvasW * 0.06;
+      const waveY = Math.cos(time * 0.00018) * canvasH * 0.05;
+
+      const glowA = ctx.createRadialGradient(
+        canvasW * 0.28 + waveX, canvasH * 0.32 + waveY, 20,
+        canvasW * 0.28 + waveX, canvasH * 0.32 + waveY, Math.max(canvasW, canvasH) * 0.42
+      );
+      glowA.addColorStop(0, 'rgba(255, 244, 194, 0.06)');
+      glowA.addColorStop(0.5, 'rgba(137, 207, 240, 0.03)');
+      glowA.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glowA;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      const glowB = ctx.createRadialGradient(
+        canvasW * 0.72 - waveX, canvasH * 0.62 - waveY, 20,
+        canvasW * 0.72 - waveX, canvasH * 0.62 - waveY, Math.max(canvasW, canvasH) * 0.38
+      );
+      glowB.addColorStop(0, 'rgba(255, 248, 220, 0.045)');
+      glowB.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
+      glowB.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glowB;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+      ctx.restore();
+
+      // Bụi sao lơ lửng (floating stardust)
+      ctx.save();
+      for (let i = 0; i < stardustMotes.length; i++) {
+        const m = stardustMotes[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.y < -12) m.y = canvasH + 12;
+        if (m.x < -12) m.x = canvasW + 12;
+        if (m.x > canvasW + 12) m.x = -12;
+
+        const mx = m.x + camera.offsetX * m.parallax;
+        const my = m.y + camera.offsetY * m.parallax;
+        const pulse = 0.55 + 0.45 * Math.sin(time * 0.0018 + m.phase);
+
+        const g = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 3.2);
+        g.addColorStop(0, `rgba(255, 248, 220, ${(m.alpha * pulse).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(255, 248, 220, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     function buildConstellationLayout() {
       letterNodes = [];
       letterSegments = [];
-
-      const isMobile = canvasW < 640;
-      const line1 = ['U', 'P', 'R', 'I', 'Z', 'E'];
-      const line2 = ['L', 'E', 'O', 'N'];
-
-      const baseScale = isMobile
-        ? Math.min(canvasW / 8.2, canvasH / 12.5)
-        : Math.min(canvasW / 12.8, canvasH / 8.4);
-      const scale = Math.max(24, Math.min(64, baseScale));
-      const letterGap = scale * 0.34;
-      const rowGap = scale * 1.95;
-
-      function addLine(chars, centerY) {
-        let totalW = 0;
-        chars.forEach((ch, idx) => {
-          totalW += (GLYPHS[ch]?.w || 0.65) * scale;
-          if (idx < chars.length - 1) totalW += letterGap;
-        });
-
-        let cursorX = (canvasW - totalW) / 2;
-        chars.forEach((ch, idx) => {
-          const g = GLYPHS[ch];
-          if (!g) return;
-          const baseIdx = letterNodes.length;
-          g.nodes.forEach(([nx, ny]) => {
-            letterNodes.push({
-              x: cursorX + nx * scale,
-              y: centerY + ny * scale,
-              char: ch
-            });
-          });
-          g.segs.forEach(([a, b]) => {
-            letterSegments.push([baseIdx + a, baseIdx + b]);
-          });
-          cursorX += g.w * scale + (idx < chars.length - 1 ? letterGap : 0);
-        });
-      }
-
-      const blockH = scale + rowGap;
-      const topY = Math.max(58, (canvasH - blockH - scale) * 0.44);
-      addLine(line1, topY);
-      addLine(line2, topY + blockH);
-
       layoutLitStars();
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function seededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
     }
 
     function layoutLitStars() {
       litStars = [];
-      if (!letterNodes.length) return;
+      if (!canvasW || !canvasH) return;
 
-      const nodeCount = letterNodes.length;
+      const padX = Math.max(48, canvasW * 0.08);
+      const padTop = Math.max(70, canvasH * 0.14);
+      const padBottom = Math.max(96, canvasH * 0.18);
+      const usableW = Math.max(120, canvasW - padX * 2);
+      const usableH = Math.max(120, canvasH - padTop - padBottom);
+
       for (let i = 0; i < wishes.length; i++) {
-        const wish = wishes[i];
-        const isLetter = i < nodeCount;
-        let x, y, nodeIndex = -1;
-
-        if (isLetter) {
-          nodeIndex = i;
-          x = letterNodes[i].x;
-          y = letterNodes[i].y;
-        } else {
-          // Sao dư ra tỏa quanh chòm sao như tinh vân
-          const extraIdx = i - nodeCount;
-          const angle = extraIdx * 2.3999632;
-          const radius = 58 + (extraIdx % 7) * 28;
-          x = canvasW / 2 + Math.cos(angle) * Math.min(canvasW * 0.44, radius * 2.2);
-          y = canvasH / 2 + Math.sin(angle) * Math.min(canvasH * 0.38, radius * 1.4);
-        }
-
+        const w = wishes[i];
+        const rand = seededRandom(hashString(w.id || String(i)));
+        const x = padX + rand() * usableW;
+        const y = padTop + rand() * usableH;
+        const r = 3.2 + rand() * 1.6;
         litStars.push({
-          wish,
+          wish: w,
+          order: i + 1,
+          nodeIndex: -1,
           x,
           y,
-          r: isLetter ? (canvasW < 640 ? 3.5 : 4.2) : 2.9,
-          isLetter,
-          nodeIndex,
-          phase: (i * 0.73) % (Math.PI * 2)
+          r,
+          phase: rand() * Math.PI * 2
         });
       }
     }
@@ -1172,12 +1232,11 @@
     function resizeCanvas() {
       const parent = canvas.parentElement;
       if (!parent) return;
-      canvasW = parent.clientWidth;
-      canvasH = Math.max(420, parent.clientHeight);
+      canvasW = parent.clientWidth || window.innerWidth;
+      canvasH = Math.max(420, parent.clientHeight || window.innerHeight - 180);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = canvasW * dpr;
-      canvas.height = canvasH * dpr;
+      canvas.width = Math.floor(canvasW * dpr);
+      canvas.height = Math.floor(canvasH * dpr);
       canvas.style.width = canvasW + 'px';
       canvas.style.height = canvasH + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1186,203 +1245,223 @@
       buildConstellationLayout();
     }
 
-    /*************************************************************************
-     * 2. RENDER LOOP
-     *************************************************************************/
+    function drawFourPointStar(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(0, 0, size, 0);
+      ctx.quadraticCurveTo(0, 0, 0, size);
+      ctx.quadraticCurveTo(0, 0, -size, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -size);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     function render(time) {
-      if (activeTab === 'shine' && canvasW > 0 && canvasH > 0) {
-        if (!camera.isDragging) {
-          camera.targetX += camera.velX;
-          camera.targetY += camera.velY;
-          camera.velX *= 0.9;
-          camera.velY *= 0.9;
-          clampCameraTargets();
+      if (!camera.isDragging) {
+        camera.targetX += camera.velX;
+        camera.targetY += camera.velY;
+        camera.velX *= 0.92;
+        camera.velY *= 0.92;
+        if (Math.abs(camera.velX) < 0.05) camera.velX = 0;
+        if (Math.abs(camera.velY) < 0.05) camera.velY = 0;
+        clampCameraTargets();
+      }
+      camera.offsetX += (camera.targetX - camera.offsetX) * 0.14;
+      camera.offsetY += (camera.targetY - camera.offsetY) * 0.14;
+      updateResetCameraVisibility();
+
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      drawSkyAtmosphere(time);
+
+      const camX = camera.offsetX;
+      const camY = camera.offsetY;
+
+      // Background twinkling stars
+      for (let i = 0; i < bgStars.length; i++) {
+        const s = bgStars[i];
+        const tw = 0.45 + 0.55 * Math.sin(time * s.speed + s.phase);
+        const sx = s.x + camX * 0.22;
+        const sy = s.y + camY * 0.22;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 252, 240, ${(s.alpha * tw).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Decorative 4-point white stars
+      for (let i = 0; i < decoStars.length; i++) {
+        const d = decoStars[i];
+        const tw = 0.4 + 0.6 * Math.sin(time * d.speed + d.phase);
+        drawFourPointStar(
+          d.x + camX * d.parallax,
+          d.y + camY * d.parallax,
+          d.size * (0.85 + 0.25 * tw),
+          d.color,
+          d.alpha * tw
+        );
+      }
+
+      // Shooting stars
+      if (time >= nextShootingStarAt && canvasW > 0) {
+        spawnShootingStar(time);
+      }
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const sh = shootingStars[i];
+        sh.x += sh.vx;
+        sh.y += sh.vy;
+        sh.life -= sh.decay;
+        if (sh.life <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
         }
-        camera.offsetX += (camera.targetX - camera.offsetX) * 0.14;
-        camera.offsetY += (camera.targetY - camera.offsetY) * 0.14;
-        updateResetCameraVisibility();
+        const tailX = sh.x - (sh.vx / Math.hypot(sh.vx, sh.vy)) * sh.len;
+        const tailY = sh.y - (sh.vy / Math.hypot(sh.vx, sh.vy)) * sh.len;
+        const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 250, 230, ${(sh.life * 0.95).toFixed(3)})`);
+        grad.addColorStop(0.4, `rgba(255, 244, 194, ${(sh.life * 0.45).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 244, 194, 0)');
+        ctx.beginPath();
+        ctx.moveTo(sh.x, sh.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
 
-        const camX = camera.offsetX;
-        const camY = camera.offsetY;
-
-        ctx.clearRect(0, 0, canvasW, canvasH);
-
-        const litByNode = new Map();
-        for (let i = 0; i < litStars.length; i++) {
-          if (litStars[i].isLetter) litByNode.set(litStars[i].nodeIndex, litStars[i]);
+      // Map lit stars by constellation node index
+      // Lit wish stars (rải tự do khắp bầu trời)
+      for (let i = 0; i < litStars.length; i++) {
+        if (litStars[i].nodeIndex >= 0) {
+          litByNode.set(litStars[i].nodeIndex, litStars[i]);
         }
+      }
 
-        for (let i = 0; i < bgStars.length; i++) {
-          const s = bgStars[i];
-          const parallax = 0.25 + (s.r / 1.85) * 0.45;
-          const sx = (((s.x + camX * parallax) % canvasW) + canvasW) % canvasW;
-          const sy = (((s.y + camY * parallax) % canvasH) + canvasH) % canvasH;
-          const twinkle = 0.55 + 0.45 * Math.sin(time * s.speed + s.phase);
+      // Draw UPRIZE LEON constellation lines
+      ctx.save();
+      for (let i = 0; i < letterSegments.length; i++) {
+        const [aIdx, bIdx] = letterSegments[i];
+        const a = letterNodes[aIdx];
+        const b = letterNodes[bIdx];
+        if (!a || !b) continue;
+        const ax = a.x + camX;
+        const ay = a.y + camY;
+        const bx = b.x + camX;
+        const by = b.y + camY;
+        const starA = litByNode.get(aIdx);
+        const starB = litByNode.get(bIdx);
+
+        if (starA && starB) {
+          const grad = ctx.createLinearGradient(ax, ay, bx, by);
+          grad.addColorStop(0, STAR_CORE_COLOR);
+          grad.addColorStop(0.5, STAR_COLOR);
+          grad.addColorStop(1, STAR_CORE_COLOR);
           ctx.beginPath();
-          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(235, 245, 255, ${(s.alpha * twinkle).toFixed(3)})`;
-          ctx.fill();
-        }
-
-        // Vẽ các ngôi sao trang trí 4 cánh màu trắng mờ
-        for (let i = 0; i < decoStars.length; i++) {
-          const d = decoStars[i];
-          const dx = (((d.x + camX * d.parallax) % canvasW) + canvasW) % canvasW;
-          const dy = (((d.y + camY * d.parallax) % canvasH) + canvasH) % canvasH;
-          const pulse = 0.55 + 0.45 * Math.sin(time * d.speed + d.phase);
-          const arm = d.size * (1.55 + pulse * 0.75);
-
-          ctx.save();
-          ctx.globalAlpha = d.alpha * pulse * 0.52;
-          const glow = ctx.createRadialGradient(dx, dy, 0.2, dx, dy, arm * 1.35);
-          glow.addColorStop(0, 'rgba(241, 247, 255, 0.9)');
-          glow.addColorStop(1, 'rgba(241, 247, 255, 0)');
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(dx, dy, arm * 1.35, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
-          ctx.lineWidth = 0.75;
-          ctx.beginPath();
-          ctx.moveTo(dx - arm, dy);
-          ctx.lineTo(dx + arm, dy);
-          ctx.moveTo(dx, dy - arm);
-          ctx.lineTo(dx, dy + arm);
+          ctx.setLineDash([]);
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.shadowColor = STAR_COLOR;
+          ctx.shadowBlur = 12;
+          ctx.strokeStyle = grad;
+          ctx.globalAlpha = 0.88;
+          ctx.lineWidth = 2.0;
           ctx.stroke();
-
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.shadowBlur = 0;
+        } else if (starA || starB) {
           ctx.beginPath();
-          ctx.arc(dx, dy, d.size * 0.38, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          ctx.setLineDash([4, 5]);
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.shadowColor = STAR_COLOR;
+          ctx.shadowBlur = 6;
+          ctx.strokeStyle = STAR_COLOR;
+          ctx.globalAlpha = 0.48;
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        } else {
+          ctx.beginPath();
+          ctx.setLineDash([3, 7]);
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = 'rgba(255, 244, 194, 0.16)';
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
         }
+      }
+      ctx.restore();
 
-        ctx.save();
-        for (let i = 0; i < letterSegments.length; i++) {
-          const [aIdx, bIdx] = letterSegments[i];
-          const a = letterNodes[aIdx];
-          const b = letterNodes[bIdx];
-          const ax = a.x + camX;
-          const ay = a.y + camY;
-          const bx = b.x + camX;
-          const by = b.y + camY;
-          const starA = litByNode.get(aIdx);
-          const starB = litByNode.get(bIdx);
+      // Unlit constellation nodes
+      for (let i = 0; i < letterNodes.length; i++) {
+        if (litByNode.has(i)) continue;
+        const n = letterNodes[i];
+        const nx = n.x + camX;
+        const ny = n.y + camY;
+        const tw = 0.65 + 0.35 * Math.sin(time * 0.002 + i * 0.6);
+        const nr = canvasW < 640 ? 1.5 : 1.9;
+        ctx.beginPath();
+        ctx.arc(nx, ny, nr * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 244, 194, ${(0.09 * tw).toFixed(3)})`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 230, ${(0.34 * tw).toFixed(3)})`;
+        ctx.fill();
+      }
 
-          if (starA && starB) {
-            const grad = ctx.createLinearGradient(ax, ay, bx, by);
-            grad.addColorStop(0, FANDOM_COLORS[starA.wish.fandom] || '#89CFF0');
-            grad.addColorStop(1, FANDOM_COLORS[starB.wish.fandom] || '#FFB6C1');
-            ctx.beginPath();
-            ctx.setLineDash([]);
-            ctx.moveTo(ax, ay);
-            ctx.lineTo(bx, by);
-            ctx.strokeStyle = grad;
-            ctx.globalAlpha = 0.72;
-            ctx.lineWidth = 1.65;
-            ctx.stroke();
-          } else if (starA || starB) {
-            const color = FANDOM_COLORS[(starA || starB).wish.fandom] || '#89CFF0';
-            ctx.beginPath();
-            ctx.setLineDash([4, 5]);
-            ctx.moveTo(ax, ay);
-            ctx.lineTo(bx, by);
-            ctx.strokeStyle = color;
-            ctx.globalAlpha = 0.35;
-            ctx.lineWidth = 1.15;
-            ctx.stroke();
+      // Lit wish stars
+      for (let i = 0; i < litStars.length; i++) {
+        const s = litStars[i];
+        const sx = s.x + camX;
+        const sy = s.y + camY;
+        const isHovered = hoveredStar && hoveredStar.wish.id === s.wish.id;
+        const tw = 0.78 + 0.22 * Math.sin(time * 0.003 + s.phase);
+        let boost = 0;
+        const pulseStart = newStarPulses[s.wish.id];
+        if (pulseStart) {
+          const elapsed = time - pulseStart;
+          if (elapsed < 1800) {
+            boost = Math.sin((elapsed / 1800) * Math.PI) * 1.4;
           } else {
-            ctx.beginPath();
-            ctx.setLineDash([2, 10]);
-            ctx.moveTo(ax, ay);
-            ctx.lineTo(bx, by);
-            ctx.strokeStyle = 'rgba(180, 215, 255, 0.055)';
-            ctx.globalAlpha = 1;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
+            delete newStarPulses[s.wish.id];
           }
         }
-        ctx.restore();
+        const radius = (s.r + (isHovered ? 1.8 : 0) + boost) * tw;
+        const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius * 5.2);
+        glow.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        glow.addColorStop(0.28, 'rgba(255, 244, 194, 0.55)');
+        glow.addColorStop(1, 'rgba(255, 244, 194, 0)');
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius * 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
 
-        for (let i = 0; i < letterNodes.length; i++) {
-          if (litByNode.has(i)) continue;
-          const n = letterNodes[i];
-          ctx.beginPath();
-          ctx.arc(n.x + camX, n.y + camY, canvasW < 640 ? 1.35 : 1.65, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(195, 224, 255, 0.1)';
-          ctx.fill();
-        }
-
-        for (let i = 0; i < litStars.length; i++) {
-          const s = litStars[i];
-          const sx = s.x + camX;
-          const sy = s.y + camY;
-          const color = FANDOM_COLORS[s.wish.fandom] || '#89CFF0';
-          const isHovered = hoveredStar === s;
-          const pulseVal = newStarPulses[s.wish.id] || 0;
-          const breathe = 0.9 + 0.14 * Math.sin(time * 0.0028 + s.phase);
-
-          if (pulseVal > 0) {
-            const ringR = s.r + (1 - pulseVal) * 34;
-            ctx.beginPath();
-            ctx.arc(sx, sy, ringR, 0, Math.PI * 2);
-            ctx.strokeStyle = color;
-            ctx.globalAlpha = pulseVal * 0.75;
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-            newStarPulses[s.wish.id] = Math.max(0, pulseVal - 0.014);
-          }
-
-          const haloR = (s.r * (isHovered ? 4.4 : 3.2)) * breathe;
-          const halo = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, haloR);
-          halo.addColorStop(0, color);
-          halo.addColorStop(0.35, color + '66');
-          halo.addColorStop(1, color + '00');
-          ctx.beginPath();
-          ctx.arc(sx, sy, haloR, 0, Math.PI * 2);
-          ctx.fillStyle = halo;
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(sx, sy, s.r * (isHovered ? 1.32 : 1), 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
-          ctx.fill();
-
-          if (isHovered || s.isLetter) {
-            const flare = s.r * (isHovered ? 2.8 : 1.9);
-            ctx.beginPath();
-            ctx.moveTo(sx - flare, sy);
-            ctx.lineTo(sx + flare, sy);
-            ctx.moveTo(sx, sy - flare);
-            ctx.lineTo(sx, sy + flare);
-            ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
+        drawFourPointStar(sx, sy, radius * 2.2, STAR_CORE_COLOR, 0.95);
       }
 
       requestAnimationFrame(render);
     }
 
-    /*************************************************************************
-     * 3. CANVAS INTERACTIONS
-     *************************************************************************/
     function findStarAt(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
       const hitRadius = canvasW < 640 ? 22 : 16;
-
       let closest = null;
-      let minDist = hitRadius;
+      let bestDist = hitRadius;
       for (let i = 0; i < litStars.length; i++) {
         const s = litStars[i];
-        const d = Math.hypot((s.x + camera.offsetX) - x, (s.y + camera.offsetY) - y);
-        if (d < minDist) {
-          minDist = d;
+        const sx = s.x + camera.offsetX;
+        const sy = s.y + camera.offsetY;
+        const dist = Math.hypot(mx - sx, my - sy);
+        if (dist < bestDist) {
+          bestDist = dist;
           closest = s;
         }
       }
@@ -1390,15 +1469,14 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
       camera.isDragging = true;
       camera.dragMoved = false;
+      camera.suppressClick = false;
       camera.pointerId = e.pointerId;
       camera.lastX = e.clientX;
       camera.lastY = e.clientY;
       camera.velX = 0;
       camera.velY = 0;
-      tooltip.classList.add('hidden');
       canvas.classList.add('is-dragging');
       try { canvas.setPointerCapture(e.pointerId); } catch {}
     });
@@ -1407,57 +1485,48 @@
       if (camera.isDragging && e.pointerId === camera.pointerId) {
         const dx = e.clientX - camera.lastX;
         const dy = e.clientY - camera.lastY;
-        if (Math.hypot(dx, dy) > 4) camera.dragMoved = true;
-        camera.lastX = e.clientX;
-        camera.lastY = e.clientY;
-
+        if (Math.hypot(dx, dy) > 2) {
+          camera.dragMoved = true;
+          camera.suppressClick = true;
+        }
         camera.targetX += dx;
         camera.targetY += dy;
         camera.velX = dx * 0.45;
         camera.velY = dy * 0.45;
+        camera.lastX = e.clientX;
+        camera.lastY = e.clientY;
         clampCameraTargets();
+        tooltip.classList.add('hidden');
         return;
       }
 
-      const hit = findStarAt(e.clientX, e.clientY);
-      hoveredStar = hit;
-      if (hit) {
+      const found = findStarAt(e.clientX, e.clientY);
+      hoveredStar = found;
+      if (found) {
         canvas.style.cursor = 'pointer';
-        const color = FANDOM_COLORS[hit.wish.fandom] || '#89CFF0';
-        document.getElementById('tooltipDot').style.background = color;
-        document.getElementById('tooltipDot').style.boxShadow = `0 0 8px ${color}`;
-        document.getElementById('tooltipName').textContent = hit.wish.sender;
-        document.getElementById('tooltipFandom').textContent = hit.wish.fandom;
-        document.getElementById('tooltipFandom').style.color = color;
-
-        tooltip.style.left = Math.min(window.innerWidth - 230, e.clientX + 14) + 'px';
-        tooltip.style.top = Math.max(12, e.clientY - 12) + 'px';
+        document.getElementById('tooltipDot').style.background = STAR_COLOR;
+        document.getElementById('tooltipName').textContent = found.wish.sender || 'Ẩn danh';
+        tooltip.style.left = (e.clientX + 14) + 'px';
+        tooltip.style.top = (e.clientY + 14) + 'px';
         tooltip.classList.remove('hidden');
       } else {
-        canvas.style.cursor = 'grab';
+        canvas.style.cursor = camera.isDragging ? 'grabbing' : 'grab';
         tooltip.classList.add('hidden');
       }
     });
 
-    function finishPointerDrag(e) {
+    function endCanvasDrag(e) {
       if (!camera.isDragging) return;
-      if (e && e.pointerId !== undefined && e.pointerId !== camera.pointerId) return;
       camera.isDragging = false;
-      camera.suppressClick = camera.dragMoved;
-      camera.pointerId = null;
       canvas.classList.remove('is-dragging');
-      try {
-        if (e && e.pointerId !== undefined) canvas.releasePointerCapture(e.pointerId);
-      } catch {}
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
     }
 
-    canvas.addEventListener('pointerup', finishPointerDrag);
-    canvas.addEventListener('pointercancel', finishPointerDrag);
-
+    canvas.addEventListener('pointerup', endCanvasDrag);
+    canvas.addEventListener('pointercancel', endCanvasDrag);
     canvas.addEventListener('pointerleave', () => {
       hoveredStar = null;
       tooltip.classList.add('hidden');
-      if (!camera.isDragging) canvas.style.cursor = 'grab';
     });
 
     canvas.addEventListener('click', (e) => {
@@ -1465,300 +1534,318 @@
         camera.suppressClick = false;
         return;
       }
-      const hit = findStarAt(e.clientX, e.clientY);
-      if (hit) openWishDetail(hit.wish, litStars.indexOf(hit) + 1);
+      const found = findStarAt(e.clientX, e.clientY);
+      if (found) {
+        openWishDetail(found);
+      }
     });
 
-    document.getElementById('resetCameraBtn').addEventListener('click', () => {
-      camera.targetX = Number(sharedConfig.defaultCamera?.x) || 0;
-      camera.targetY = Number(sharedConfig.defaultCamera?.y) || 0;
+    document.getElementById('resetCameraBtn')?.addEventListener('click', () => {
+      camera.targetX = sharedConfig.defaultCamera?.x || 0;
+      camera.targetY = sharedConfig.defaultCamera?.y || 0;
       camera.velX = 0;
       camera.velY = 0;
     });
 
     /*************************************************************************
-     * 4. STORAGE & REMOTE SYNC CALLBACKS
+     * 2. WISHES, MEMORIES, MODALS & UI
      *************************************************************************/
-    async function loadData() {
-      try {
-        const rawWishes = localStorage.getItem(WISHES_KEY);
-        wishes = rawWishes ? JSON.parse(rawWishes) : [];
-        if (!Array.isArray(wishes)) wishes = [];
-      } catch {
-        wishes = [];
-      }
-
-      const loadedMemories = await dbGetAllMemories();
-      memories = Array.isArray(loadedMemories)
-        ? loadedMemories.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-        : [];
-
-      updateStarCounter();
-      layoutLitStars();
-      renderLoveGrid();
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+      }, 2800);
     }
 
-    function saveWishes() {
+    function updateStarCounter() {
+      const el = document.getElementById('starCounter');
+      if (el) el.textContent = t('starCounter', wishes.length);
+    }
+
+    function saveLocalWishes() {
       try {
         localStorage.setItem(WISHES_KEY, JSON.stringify(wishes));
       } catch {}
     }
 
-    function updateStarCounter() {
-      document.getElementById('starCounter').textContent = t('starCounter', wishes.length);
+    function loadLocalWishes() {
+      try {
+        const raw = localStorage.getItem(WISHES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) wishes = parsed;
+        }
+      } catch {}
     }
 
-    window.__constelleonApplyRemoteWishes = (remoteWishes) => {
-      if (!Array.isArray(remoteWishes)) return;
-      // Nếu Firestore trả về mảng rỗng khi đang có sao cục bộ, giữ tạm bản cục bộ để tránh nháy mất sao
-      if (remoteWishes.length === 0 && wishes.length > 0) {
-        layoutLitStars();
-        updateStarCounter();
-        return;
-      }
-      wishes = remoteWishes;
-      saveWishes();
-      layoutLitStars();
-      updateStarCounter();
-    };
-
-    window.__constelleonApplyRemoteConfig = (remoteCfg) => {
-      if (!remoteCfg || typeof remoteCfg !== 'object') return;
-      const prevUrl = sharedConfig.musicUrl;
-      const prevEnabled = sharedConfig.audioEnabled;
-
-      sharedConfig = {
-        ...sharedConfig,
-        musicUrl: typeof remoteCfg.musicUrl === 'string' ? remoteCfg.musicUrl : sharedConfig.musicUrl,
-        musicName: typeof remoteCfg.musicName === 'string' ? remoteCfg.musicName : sharedConfig.musicName,
-        audioEnabled: typeof remoteCfg.audioEnabled === 'boolean' ? remoteCfg.audioEnabled : sharedConfig.audioEnabled,
-        defaultCamera: remoteCfg.defaultCamera
-          ? { x: Number(remoteCfg.defaultCamera.x) || 0, y: Number(remoteCfg.defaultCamera.y) || 0 }
-          : sharedConfig.defaultCamera
-      };
-      saveLocalConfig();
-
-      if (sharedConfig.musicUrl && sharedConfig.musicUrl !== prevUrl) {
-        bgMusicEl.src = sharedConfig.musicUrl;
-        hasCustomMusic = true;
-      }
-
-      if (sharedConfig.defaultCamera) {
-        camera.targetX = sharedConfig.defaultCamera.x;
-        camera.targetY = sharedConfig.defaultCamera.y;
-        clampCameraTargets();
-      }
-
-      if (sharedConfig.audioEnabled !== prevEnabled) {
-        if (sharedConfig.audioEnabled && !isPlaying) {
-          startAmbientAudio();
-        } else if (!sharedConfig.audioEnabled && isPlaying) {
-          stopAmbientAudio();
-        }
-      }
-    };
-
-    /*************************************************************************
-     * 5. MODALS & UI HANDLERS
-     *************************************************************************/
-    const wishDetailModal = document.getElementById('wishDetailModal');
-    const wishFormModal = document.getElementById('wishFormModal');
-    const memoryFormModal = document.getElementById('memoryFormModal');
-
-    function showModal(el) {
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
       el.classList.remove('hidden');
       el.classList.add('flex');
     }
 
-    function hideModal(el) {
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
       el.classList.add('hidden');
       el.classList.remove('flex');
     }
 
-    function formatDate(iso) {
+    function formatTime(iso) {
       try {
-        return new Date(iso).toLocaleString(currentLang === 'en' ? 'en-US' : 'vi-VN', {
-          hour: '2-digit',
-          minute: '2-digit',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        });
+        const d = new Date(iso);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mo = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return `${hh}:${mm} ${dd}/${mo}/${yyyy}`;
       } catch {
         return '';
       }
     }
 
-    function openWishDetail(wish, orderNum) {
-      currentDetailWish = wish;
-      const color = FANDOM_COLORS[wish.fandom] || '#89CFF0';
-      document.getElementById('detailStarOrb').style.background = color;
-      document.getElementById('detailStarOrb').style.boxShadow = `0 0 24px ${color}88`;
-      document.getElementById('detailSender').textContent = wish.sender;
-
-      const badge = document.getElementById('detailFandomBadge');
-      badge.textContent = wish.fandom;
-      badge.style.background = `${color}26`;
-      badge.style.color = color;
-      badge.style.border = `1px solid ${color}66`;
-
-      document.getElementById('detailMessage').textContent = wish.message;
-      document.getElementById('detailStarOrder').textContent = t('starOrder', orderNum);
-      document.getElementById('detailTimestamp').textContent = formatDate(wish.createdAt);
-
-      const ownerActions = document.getElementById('detailOwnerActions');
-      const deleteTrigger = document.getElementById('deleteStarTriggerBtn');
-      const confirmBox = document.getElementById('deleteStarConfirmBox');
-      if (wish.ownerId && wish.ownerId === currentClientId) {
-        ownerActions.classList.remove('hidden');
-        deleteTrigger.classList.remove('hidden');
-        confirmBox.classList.add('hidden');
-      } else {
-        ownerActions.classList.add('hidden');
+    function openWishDetail(star) {
+      currentDetailWish = star.wish;
+      const orb = document.getElementById('detailStarOrb');
+      if (orb) {
+        orb.style.background = `radial-gradient(circle, ${STAR_CORE_COLOR} 0%, ${STAR_COLOR} 70%)`;
+        orb.style.boxShadow = `0 0 24px ${STAR_COLOR}`;
       }
+      document.getElementById('detailSender').textContent = star.wish.sender || 'Ẩn danh';
+      document.getElementById('detailMessage').textContent = star.wish.message || '';
+      document.getElementById('detailStarOrder').textContent = t('starOrder', star.order);
+      document.getElementById('detailTimestamp').textContent = formatTime(star.wish.createdAt);
 
-      showModal(wishDetailModal);
+      const isOwner = star.wish.clientId && star.wish.clientId === currentClientId;
+      document.getElementById('detailOwnerActions').classList.toggle('hidden', !isOwner);
+      document.getElementById('deleteStarTriggerBtn').classList.remove('hidden');
+      document.getElementById('deleteStarConfirmBox').classList.add('hidden');
+
+      openModal('wishDetailModal');
     }
 
-    document.getElementById('deleteStarTriggerBtn').addEventListener('click', () => {
+    document.getElementById('openWishFormBtn')?.addEventListener('click', () => openModal('wishFormModal'));
+    document.getElementById('closeWishFormBtn')?.addEventListener('click', () => closeModal('wishFormModal'));
+    document.getElementById('closeWishDetailBtn')?.addEventListener('click', () => closeModal('wishDetailModal'));
+
+    document.getElementById('deleteStarTriggerBtn')?.addEventListener('click', () => {
       document.getElementById('deleteStarTriggerBtn').classList.add('hidden');
       document.getElementById('deleteStarConfirmBox').classList.remove('hidden');
     });
-
-    document.getElementById('cancelDeleteStarBtn').addEventListener('click', () => {
+    document.getElementById('cancelDeleteStarBtn')?.addEventListener('click', () => {
       document.getElementById('deleteStarConfirmBox').classList.add('hidden');
       document.getElementById('deleteStarTriggerBtn').classList.remove('hidden');
     });
-
-    document.getElementById('confirmDeleteStarBtn').addEventListener('click', () => {
-      if (!currentDetailWish || currentDetailWish.ownerId !== currentClientId) return;
-      const deletedId = currentDetailWish.id;
-      wishes = wishes.filter((w) => w.id !== deletedId);
-      saveWishes();
-      window.__constelleonCloudDeleteWish?.(deletedId);
+    document.getElementById('confirmDeleteStarBtn')?.addEventListener('click', async () => {
+      if (!currentDetailWish) return;
+      const id = currentDetailWish.id;
+      wishes = wishes.filter((w) => w.id !== id);
+      saveLocalWishes();
       layoutLitStars();
       updateStarCounter();
-      hoveredStar = null;
-      currentDetailWish = null;
-      hideModal(wishDetailModal);
+      closeModal('wishDetailModal');
       showToast(t('toastStarDeleted'));
+      try { await window.__constelleonCloudDeleteWish?.(id); } catch {}
     });
 
-    document.getElementById('closeWishDetailBtn').addEventListener('click', () => hideModal(wishDetailModal));
-    wishDetailModal.addEventListener('click', (e) => {
-      if (e.target === wishDetailModal) hideModal(wishDetailModal);
-    });
-
-    document.getElementById('openWishFormBtn').addEventListener('click', () => showModal(wishFormModal));
-    document.getElementById('closeWishFormBtn').addEventListener('click', () => hideModal(wishFormModal));
-    wishFormModal.addEventListener('click', (e) => {
-      if (e.target === wishFormModal) hideModal(wishFormModal);
-    });
-
-    document.getElementById('openMemoryFormBtn').addEventListener('click', () => showModal(memoryFormModal));
-    document.getElementById('openMemoryEmptyBtn').addEventListener('click', () => showModal(memoryFormModal));
-    document.getElementById('closeMemoryFormBtn').addEventListener('click', () => {
-      stopRecordingIfActive();
-      hideModal(memoryFormModal);
-    });
-    memoryFormModal.addEventListener('click', (e) => {
-      if (e.target === memoryFormModal) {
-        stopRecordingIfActive();
-        hideModal(memoryFormModal);
-      }
-    });
-
-    document.getElementById('wishForm').addEventListener('submit', (e) => {
+    document.getElementById('wishForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const sender = document.getElementById('wishName').value.trim();
-      const fandom = wishes.length % 2 === 0 ? 'RIZER' : 'Thái Tử Phi';
       const message = document.getElementById('wishMessage').value.trim();
       if (!sender || !message) return;
 
-      const newWish = {
-        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        ownerId: currentClientId,
+      const wish = {
+        id: 'w_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
         sender,
-        fandom,
         message,
+        clientId: currentClientId,
         createdAt: new Date().toISOString()
       };
-
-      wishes.push(newWish);
-      newStarPulses[newWish.id] = 1.0;
-      saveWishes();
-      window.__constelleonCloudPushWish?.(newWish);
+      wishes.push(wish);
+      newStarPulses[wish.id] = performance.now();
+      saveLocalWishes();
       layoutLitStars();
       updateStarCounter();
-
-      e.target.reset();
-      hideModal(wishFormModal);
+      document.getElementById('wishForm').reset();
+      closeModal('wishFormModal');
       showToast(t('toastStarLit'));
+      try { await window.__constelleonCloudPushWish?.(wish); } catch {}
     });
 
-    function clearPendingMedia() {
-      if (pendingMedia && pendingMedia.previewUrl) URL.revokeObjectURL(pendingMedia.previewUrl);
-      pendingMedia = null;
-      document.getElementById('mediaImageInput').value = '';
-      document.getElementById('mediaVideoInput').value = '';
-      document.getElementById('mediaAudioInput').value = '';
-      document.getElementById('mediaPreviewContent').innerHTML = '';
-      document.getElementById('mediaPreviewWrap').classList.add('hidden');
+    // Tabs
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('shineSection').classList.toggle('hidden', tab !== 'shine');
+      document.getElementById('loveSection').classList.toggle('hidden', tab !== 'love');
+      document.getElementById('tabShine').classList.toggle('active', tab === 'shine');
+      document.getElementById('tabLove').classList.toggle('active', tab === 'love');
+      if (tab === 'shine') resizeCanvas();
+      if (tab === 'love') renderLoveGrid();
+    }
+    document.getElementById('tabShine')?.addEventListener('click', () => switchTab('shine'));
+    document.getElementById('tabLove')?.addEventListener('click', () => switchTab('love'));
+
+    // LOVE Memories
+    function revokeActiveCardUrls() {
+      activeCardObjectUrls.forEach((u) => {
+        try { URL.revokeObjectURL(u); } catch {}
+      });
+      activeCardObjectUrls = [];
     }
 
-    function setPendingMedia(type, blob, name) {
-      clearPendingMedia();
-      const previewUrl = URL.createObjectURL(blob);
-      pendingMedia = { type, blob, name, previewUrl };
+    function renderLoveGrid() {
+      const empty = document.getElementById('loveEmptyState');
+      const grid = document.getElementById('loveGrid');
+      if (!empty || !grid) return;
+      revokeActiveCardUrls();
 
-      const wrap = document.getElementById('mediaPreviewWrap');
-      const content = document.getElementById('mediaPreviewContent');
-      wrap.classList.remove('hidden');
-
-      if (type === 'image') {
-        content.innerHTML = `<img src="${previewUrl}" alt="Xem trước ảnh" class="max-h-44 rounded-xl object-contain" />`;
-      } else if (type === 'video') {
-        content.innerHTML = `<video src="${previewUrl}" controls class="w-full max-h-48 rounded-xl bg-black"></video>`;
-      } else if (type === 'audio') {
-        content.innerHTML = `
-          <div class="w-full px-1 py-1">
-            <div class="text-[11px] text-sky-100/80 mb-1.5 truncate pr-6">${escapeHtml(name || 'Voice message')}</div>
-            <audio src="${previewUrl}" controls class="w-full h-9"></audio>
-          </div>
-        `;
-      }
-    }
-
-    document.getElementById('mediaImageInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) setPendingMedia('image', file, file.name);
-    });
-    document.getElementById('mediaVideoInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) setPendingMedia('video', file, file.name);
-    });
-    document.getElementById('mediaAudioInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) setPendingMedia('audio', file, file.name);
-    });
-    document.getElementById('clearMediaBtn').addEventListener('click', clearPendingMedia);
-
-    function stopRecordingIfActive() {
-      if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-      clearInterval(recordTimerInterval);
-      isRecording = false;
-      const dot = document.getElementById('recordDot');
-      const label = document.getElementById('recordBtnLabel');
-      if (dot) dot.classList.remove('animate-ping');
-      if (label) label.textContent = t('recordVoice');
-    }
-
-    document.getElementById('recordVoiceBtn').addEventListener('click', async () => {
-      if (isRecording) {
-        stopRecordingIfActive();
+      if (!memories.length) {
+        empty.classList.remove('hidden');
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
         return;
       }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+      grid.innerHTML = '';
+
+      const sorted = [...memories].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      sorted.forEach((mem) => {
+        const card = document.createElement('article');
+        card.className = 'glass-panel rounded-3xl p-5 flex flex-col gap-3';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+        const author = document.createElement('h4');
+        author.className = 'text-sm font-semibold text-white truncate';
+        author.textContent = mem.sender || 'Ẩn danh';
+        const timeEl = document.createElement('span');
+        timeEl.className = 'text-[10px] text-slate-300/70 shrink-0';
+        timeEl.textContent = formatTime(mem.createdAt);
+        header.appendChild(author);
+        header.appendChild(timeEl);
+        card.appendChild(header);
+
+        const body = document.createElement('p');
+        body.className = 'text-xs sm:text-sm text-slate-100/90 leading-relaxed whitespace-pre-line';
+        body.textContent = mem.message || '';
+        card.appendChild(body);
+
+        if (mem.mediaBlob) {
+          const url = URL.createObjectURL(mem.mediaBlob);
+          activeCardObjectUrls.push(url);
+          if (mem.mediaType === 'image') {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = 'Kỷ niệm';
+            img.className = 'w-full h-48 object-cover rounded-2xl cursor-zoom-in';
+            img.addEventListener('click', () => {
+              document.getElementById('lightboxImg').src = url;
+              openModal('imageLightboxModal');
+            });
+            card.appendChild(img);
+          } else if (mem.mediaType === 'video') {
+            const vid = document.createElement('video');
+            vid.src = url;
+            vid.controls = true;
+            vid.className = 'w-full rounded-2xl max-h-56 bg-black/40';
+            card.appendChild(vid);
+          } else if (mem.mediaType === 'audio') {
+            const aud = document.createElement('audio');
+            aud.src = url;
+            aud.controls = true;
+            aud.className = 'w-full mt-1';
+            card.appendChild(aud);
+          }
+        }
+
+        if (mem.clientId && mem.clientId === currentClientId) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'self-end text-[11px] text-rose-300/80 hover:text-rose-200 transition';
+          delBtn.textContent = t('delete');
+          delBtn.addEventListener('click', async () => {
+            memories = memories.filter((m) => m.id !== mem.id);
+            await dbDeleteMemory(mem.id);
+            renderLoveGrid();
+            showToast(t('toastMemoryDeleted'));
+          });
+          card.appendChild(delBtn);
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('openMemoryFormBtn')?.addEventListener('click', () => openModal('memoryFormModal'));
+    document.getElementById('openMemoryEmptyBtn')?.addEventListener('click', () => openModal('memoryFormModal'));
+    document.getElementById('closeMemoryFormBtn')?.addEventListener('click', () => closeModal('memoryFormModal'));
+    document.getElementById('closeLightboxBtn')?.addEventListener('click', () => closeModal('imageLightboxModal'));
+
+    function clearPendingMedia() {
+      pendingMedia = null;
+      document.getElementById('mediaPreviewWrap').classList.add('hidden');
+      document.getElementById('mediaPreviewContent').innerHTML = '';
+      ['mediaImageInput', 'mediaVideoInput', 'mediaAudioInput'].forEach((id) => {
+        const inp = document.getElementById(id);
+        if (inp) inp.value = '';
+      });
+    }
+
+    function setPendingMedia(blob, type, name) {
+      pendingMedia = { blob, type, name };
+      const wrap = document.getElementById('mediaPreviewWrap');
+      const content = document.getElementById('mediaPreviewContent');
+      content.innerHTML = '';
+      const url = URL.createObjectURL(blob);
+      if (type === 'image') {
+        const img = document.createElement('img');
+        img.src = url;
+        img.className = 'max-h-40 rounded-xl object-contain';
+        content.appendChild(img);
+      } else if (type === 'video') {
+        const vid = document.createElement('video');
+        vid.src = url;
+        vid.controls = true;
+        vid.className = 'max-h-40 w-full rounded-xl';
+        content.appendChild(vid);
+      } else {
+        const aud = document.createElement('audio');
+        aud.src = url;
+        aud.controls = true;
+        aud.className = 'w-full';
+        content.appendChild(aud);
+      }
+      wrap.classList.remove('hidden');
+    }
+
+    document.getElementById('clearMediaBtn')?.addEventListener('click', clearPendingMedia);
+    document.getElementById('mediaImageInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) setPendingMedia(f, 'image', f.name);
+    });
+    document.getElementById('mediaVideoInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) setPendingMedia(f, 'video', f.name);
+    });
+    document.getElementById('mediaAudioInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) setPendingMedia(f, 'audio', f.name);
+    });
+
+    document.getElementById('recordVoiceBtn')?.addEventListener('click', async () => {
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         showToast(t('toastNoRecorder'));
         return;
       }
@@ -1766,389 +1853,152 @@
         recordStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         recordedChunks = [];
         mediaRecorder = new MediaRecorder(recordStream);
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data.size > 0) recordedChunks.push(ev.data);
         };
         mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-          if (recordStream) {
-            recordStream.getTracks().forEach((t) => t.stop());
-            recordStream = null;
-          }
-          setPendingMedia('audio', blob, `${t('voiceRecordingName')} ` + new Date().toLocaleTimeString(currentLang === 'en' ? 'en-US' : 'vi-VN'));
+          isRecording = false;
+          clearInterval(recordTimerInterval);
+          recordStream?.getTracks().forEach((tr) => tr.stop());
+          document.getElementById('recordBtnLabel').textContent = t('recordVoice');
+          const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+          setPendingMedia(blob, 'audio', t('voiceRecordingName'));
         };
         mediaRecorder.start();
         isRecording = true;
         recordStartTime = Date.now();
-        document.getElementById('recordDot').classList.add('animate-ping');
-        const label = document.getElementById('recordBtnLabel');
-        label.textContent = t('recordingLabel', '0:00');
-
-        clearInterval(recordTimerInterval);
         recordTimerInterval = setInterval(() => {
-          const secs = Math.floor((Date.now() - recordStartTime) / 1000);
-          const m = Math.floor(secs / 60);
-          const s = String(secs % 60).padStart(2, '0');
-          label.textContent = t('recordingLabel', `${m}:${s}`);
+          const s = Math.floor((Date.now() - recordStartTime) / 1000);
+          const mm = String(Math.floor(s / 60)).padStart(2, '0');
+          const ss = String(s % 60).padStart(2, '0');
+          document.getElementById('recordBtnLabel').textContent = t('recordingLabel', `${mm}:${ss}`);
         }, 500);
       } catch {
         showToast(t('toastMicDenied'));
       }
     });
 
-    document.getElementById('memoryForm').addEventListener('submit', async (e) => {
+    document.getElementById('memoryForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isRecording) {
         showToast(t('toastStopRecording'));
         return;
       }
       const sender = document.getElementById('memoryName').value.trim();
-      const fandom = memories.length % 2 === 0 ? 'RIZER' : 'Thái Tử Phi';
       const message = document.getElementById('memoryMessage').value.trim();
       if (!sender || !message) return;
 
-      const newMemory = {
-        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        ownerId: currentClientId,
+      const mem = {
+        id: 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
         sender,
-        fandom,
         message,
+        clientId: currentClientId,
         createdAt: new Date().toISOString(),
-        mediaType: pendingMedia ? pendingMedia.type : null,
-        mediaBlob: pendingMedia ? pendingMedia.blob : null,
-        mediaName: pendingMedia ? pendingMedia.name : null
+        mediaBlob: pendingMedia?.blob || null,
+        mediaType: pendingMedia?.type || null,
+        mediaName: pendingMedia?.name || ''
       };
-
-      await dbPutMemory(newMemory);
-      memories.unshift(newMemory);
-      renderLoveGrid();
-
+      memories.push(mem);
+      await dbPutMemory(mem);
+      document.getElementById('memoryForm').reset();
       clearPendingMedia();
-      e.target.reset();
-      hideModal(memoryFormModal);
+      closeModal('memoryFormModal');
+      renderLoveGrid();
       showToast(t('toastMemorySaved'));
     });
 
-    const imageLightboxModal = document.getElementById('imageLightboxModal');
-    const lightboxImg = document.getElementById('lightboxImg');
-    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
-      imageLightboxModal.classList.add('hidden');
-      imageLightboxModal.classList.remove('flex');
-      lightboxImg.src = '';
-    });
-    imageLightboxModal.addEventListener('click', (e) => {
-      if (e.target === imageLightboxModal) {
-        imageLightboxModal.classList.add('hidden');
-        imageLightboxModal.classList.remove('flex');
-        lightboxImg.src = '';
-      }
-    });
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function renderLoveGrid() {
-      const emptyState = document.getElementById('loveEmptyState');
-      const grid = document.getElementById('loveGrid');
-
-      activeCardObjectUrls.forEach((u) => URL.revokeObjectURL(u));
-      activeCardObjectUrls = [];
-
-      if (memories.length === 0) {
-        emptyState.classList.remove('hidden');
-        grid.classList.add('hidden');
-        grid.innerHTML = '';
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      grid.classList.remove('hidden');
-      grid.innerHTML = memories.map((m) => {
-        const color = FANDOM_COLORS[m.fandom] || '#89CFF0';
-        const isOwner = m.ownerId && m.ownerId === currentClientId;
-        let mediaHtml = '';
-
-        if (m.mediaBlob && m.mediaType) {
-          const url = URL.createObjectURL(m.mediaBlob);
-          activeCardObjectUrls.push(url);
-          if (m.mediaType === 'image') {
-            mediaHtml = `<div class="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-black/20"><img src="${url}" alt="Ảnh kỷ niệm" data-lightbox="${url}" class="w-full max-h-60 object-cover cursor-zoom-in hover:scale-[1.02] transition" /></div>`;
-          } else if (m.mediaType === 'video') {
-            mediaHtml = `<div class="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-black"><video src="${url}" controls class="w-full max-h-60"></video></div>`;
-          } else if (m.mediaType === 'audio') {
-            mediaHtml = `<div class="mt-3 rounded-2xl border border-white/10 bg-white/5 p-2.5"><div class="text-[10px] text-slate-300 mb-1 truncate">${escapeHtml(m.mediaName || 'Voice message')}</div><audio src="${url}" controls class="w-full h-9"></audio></div>`;
-          }
-        }
-
-        return `
-          <article class="glass-panel rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-white/25 transition">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-semibold text-sm text-white truncate">${escapeHtml(m.sender)}</span>
-                <span class="shrink-0 text-[10px] px-2.5 py-0.5 rounded-full font-medium" style="background:${color}22;color:${color};border:1px solid ${color}55;">${escapeHtml(m.fandom)}</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-200 whitespace-pre-line">${escapeHtml(m.message)}</p>
-              ${mediaHtml}
-            </div>
-            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 pt-2 border-t border-white/10">
-              <span>${formatDate(m.createdAt)}</span>
-              ${isOwner ? `<button type="button" data-delete-memory="${escapeHtml(m.id)}" class="text-rose-300/80 hover:text-rose-200 transition font-medium">${escapeHtml(t('delete'))}</button>` : ''}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-lightbox]').forEach((img) => {
-        img.addEventListener('click', () => {
-          lightboxImg.src = img.getAttribute('data-lightbox');
-          imageLightboxModal.classList.remove('hidden');
-          imageLightboxModal.classList.add('flex');
-        });
-      });
-
-      grid.querySelectorAll('[data-delete-memory]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = btn.getAttribute('data-delete-memory');
-          const target = memories.find((x) => x.id === id);
-          if (!target || target.ownerId !== currentClientId) return;
-          await dbDeleteMemory(id);
-          memories = memories.filter((x) => x.id !== id);
-          renderLoveGrid();
-          showToast(t('toastMemoryDeleted'));
-        });
-      });
-    }
-
-    const tabShine = document.getElementById('tabShine');
-    const tabLove = document.getElementById('tabLove');
-    const shineSection = document.getElementById('shineSection');
-    const loveSection = document.getElementById('loveSection');
-
-    if (tabShine && tabLove && shineSection && loveSection) {
-      tabShine.addEventListener('click', () => {
-        activeTab = 'shine';
-        tabShine.classList.add('active');
-        tabLove.classList.remove('active');
-        shineSection.classList.remove('hidden');
-        loveSection.classList.add('hidden');
-        setTimeout(resizeCanvas, 20);
-      });
-
-      tabLove.addEventListener('click', () => {
-        activeTab = 'love';
-        tabLove.classList.add('active');
-        tabShine.classList.remove('active');
-        loveSection.classList.remove('hidden');
-        shineSection.classList.add('hidden');
-        tooltip.classList.add('hidden');
-      });
-    }
-
-    let toastTimer = null;
-    function showToast(text) {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.classList.remove('opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2800);
-    }
-
+    // Countdown
     function updateCountdown() {
       const diff = Math.max(0, TARGET_TIME - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      const elDays = document.getElementById('cdDays');
-      const elHours = document.getElementById('cdHours');
-      const elMinutes = document.getElementById('cdMinutes');
-      const elSeconds = document.getElementById('cdSeconds');
-      if (elDays) elDays.textContent = String(days).padStart(2, '0');
-      if (elHours) elHours.textContent = String(hours).padStart(2, '0');
-      if (elMinutes) elMinutes.textContent = String(mins).padStart(2, '0');
-      if (elSeconds) elSeconds.textContent = String(secs).padStart(2, '0');
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
     }
 
-    /*************************************************************************
-     * 7. AMBIENT COSMIC AUDIO
-     *************************************************************************/
+    // Background Music
     const bgMusicEl = document.getElementById('bgMusic');
-    const bgMusicFileInput = document.getElementById('bgMusicFileInput');
-    const bgMusicFileInputMobile = document.getElementById('bgMusicFileInputMobile');
-    const BG_MUSIC_DB_KEY = 'custom_bg_music';
-    let isPlaying = false;
-    let hasCustomMusic = true;
-    let customMusicObjectUrl = null;
-    const BGM_CANDIDATES = [
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.mp3',
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CHẲNG-THỂ-GIỮ-EM-LẠI-OFFICIAL-MUSIC-VIDEO_008_128k.mp3',
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.m4a',
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CHẲNG-THỂ-GIỮ-EM-LẠI-OFFICIAL-MUSIC-VIDEO_008_128k.m4a',
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k.webm',
-      './YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CH%E1%BA%B2NG-TH%E1%BB%82-GI%E1%BB%AC-EM-L%E1%BA%A0I-OFFICIAL-MUSIC-VIDEO_008_128k',
-      './bgm.mp3',
-      './bgm.m4a'
+    const AUDIO_BASE_NAME = 'YTSave.to_YouTube_Media_fBkS_JdI4Z8_LONG-HOANG-SINGLE-CHẲNG-THỂ-GIỮ-EM-LẠI-OFFICIAL-MUSIC-VIDEO_008_128k';
+    const AUDIO_CANDIDATES = [
+      `${AUDIO_BASE_NAME}.mp3`,
+      encodeURI(`${AUDIO_BASE_NAME}.mp3`),
+      `${AUDIO_BASE_NAME}.m4a`,
+      encodeURI(`${AUDIO_BASE_NAME}.m4a`),
+      `${AUDIO_BASE_NAME}.webm`,
+      AUDIO_BASE_NAME,
+      'bgm.mp3'
     ];
-    let bgmCandidateIdx = 0;
+    let audioCandidateIdx = 0;
 
-    function applyAudioSrc(src) {
-      if (!src) return;
-      bgMusicEl.src = src;
-      bgMusicEl.load();
-    }
-
-    async function loadSavedBgMusic() {
-      bgmCandidateIdx = 0;
-      if (sharedConfig.musicUrl && /^https?:\/\//.test(sharedConfig.musicUrl)) {
-        applyAudioSrc(sharedConfig.musicUrl);
-        hasCustomMusic = true;
-      } else {
-        applyAudioSrc(BGM_CANDIDATES[0]);
-        hasCustomMusic = true;
-      }
-      try {
-        const db = await openLoveDB();
-        const record = await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, 'readonly');
-          const req = tx.objectStore(IDB_STORE).get(BG_MUSIC_DB_KEY);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-        if (record && record.mediaBlob && !sharedConfig.musicUrl) {
-          if (customMusicObjectUrl) URL.revokeObjectURL(customMusicObjectUrl);
-          customMusicObjectUrl = URL.createObjectURL(record.mediaBlob);
-          applyAudioSrc(customMusicObjectUrl);
-          hasCustomMusic = true;
-        }
-      } catch {}
-    }
-
-    async function handleBgMusicFile(file) {
-      if (!file) return;
-      try {
-        const db = await openLoveDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put({ id: BG_MUSIC_DB_KEY, mediaBlob: file, name: file.name, createdAt: new Date().toISOString() });
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-        if (customMusicObjectUrl) URL.revokeObjectURL(customMusicObjectUrl);
-        customMusicObjectUrl = URL.createObjectURL(file);
-        bgMusicEl.src = customMusicObjectUrl;
-        hasCustomMusic = true;
-        updateSharedConfig({ musicName: file.name, audioEnabled: true });
-        await bgMusicEl.play();
-        isPlaying = true;
-        updateAudioIcons();
-        showToast('Đã đặt làm nhạc nền: ' + file.name);
-      } catch {
-        showToast('Không thể phát file nhạc này.');
-      }
-    }
-
-    if (bgMusicFileInput) bgMusicFileInput.addEventListener('change', (e) => handleBgMusicFile(e.target.files[0]));
-    if (bgMusicFileInputMobile) bgMusicFileInputMobile.addEventListener('change', (e) => handleBgMusicFile(e.target.files[0]));
-
-    function startAmbientAudio() {
-      if (!hasCustomMusic || !bgMusicEl.src) return;
-      bgMusicEl.play().then(() => {
-        isPlaying = true;
-        updateAudioIcons();
-      }).catch(() => {
-        isPlaying = false;
-        updateAudioIcons();
-        showToast('Chưa tìm thấy file nhạc .mp3 cùng thư mục index.html');
+    function updateAudioIcons(isPlaying) {
+      document.querySelectorAll('.audio-icon').forEach((svg) => {
+        svg.querySelector('.wave-on')?.classList.toggle('hidden', !isPlaying);
+        svg.querySelector('.wave-off')?.classList.toggle('hidden', isPlaying);
       });
     }
 
-    function stopAmbientAudio() {
-      if (!bgMusicEl) return;
-      bgMusicEl.pause();
-      isPlaying = false;
-      updateAudioIcons();
+    function ensureBgMusicSrc() {
+      if (!bgMusicEl.getAttribute('src')) {
+        bgMusicEl.src = sharedConfig.musicUrl || AUDIO_CANDIDATES[audioCandidateIdx];
+      }
     }
+
+    bgMusicEl?.addEventListener('play', () => updateAudioIcons(true));
+    bgMusicEl?.addEventListener('pause', () => updateAudioIcons(false));
+    bgMusicEl?.addEventListener('error', () => {
+      audioCandidateIdx++;
+      if (audioCandidateIdx < AUDIO_CANDIDATES.length) {
+        bgMusicEl.src = AUDIO_CANDIDATES[audioCandidateIdx];
+        bgMusicEl.load();
+      }
+    });
 
     function toggleAudio() {
-      if (isPlaying) {
-        stopAmbientAudio();
-        updateSharedConfig({ audioEnabled: false });
+      ensureBgMusicSrc();
+      if (bgMusicEl.paused) {
+        bgMusicEl.play().then(() => {
+          updateSharedConfig({ audioEnabled: true });
+        }).catch(() => {});
       } else {
-        startAmbientAudio();
-        updateSharedConfig({ audioEnabled: true });
+        bgMusicEl.pause();
+        updateSharedConfig({ audioEnabled: false });
       }
     }
 
-    function updateAudioIcons() {
-      document.querySelectorAll('.wave-on').forEach((el) => el.classList.toggle('hidden', !isPlaying));
-      document.querySelectorAll('.wave-off').forEach((el) => el.classList.toggle('hidden', isPlaying));
-    }
+    document.getElementById('audioToggleMobile')?.addEventListener('click', toggleAudio);
+    document.getElementById('audioToggleDesktop')?.addEventListener('click', toggleAudio);
 
-    if (bgMusicEl) {
-      bgMusicEl.addEventListener('play', () => {
-        isPlaying = true;
-        updateAudioIcons();
-      });
-      bgMusicEl.addEventListener('pause', () => {
-        isPlaying = false;
-        updateAudioIcons();
-      });
-      bgMusicEl.addEventListener('error', () => {
-        if (bgMusicEl.src && bgMusicEl.src.startsWith('blob:')) {
-          isPlaying = false;
-          updateAudioIcons();
-          return;
-        }
-        bgmCandidateIdx += 1;
-        if (bgmCandidateIdx < BGM_CANDIDATES.length) {
-          applyAudioSrc(BGM_CANDIDATES[bgmCandidateIdx]);
-          if (sharedConfig.audioEnabled) {
-            bgMusicEl.play().catch(() => {});
-          }
-        } else {
-          isPlaying = false;
-          updateAudioIcons();
-          console.warn('Không tìm thấy file nhạc nào trong BGM_CANDIDATES.');
-        }
-      });
-    }
-
-    const audioToggleDesktop = document.getElementById('audioToggleDesktop');
-    if (audioToggleDesktop) audioToggleDesktop.addEventListener('click', toggleAudio);
-    const audioToggleMobile = document.getElementById('audioToggleMobile');
-    if (audioToggleMobile) audioToggleMobile.addEventListener('click', toggleAudio);
-
-    function unlockAudioOnce() {
-      if (!isPlaying && sharedConfig.audioEnabled !== false) {
-        startAmbientAudio();
+    // Cloud sync hooks
+    window.__constelleonApplyRemoteWishes = (remoteWishes) => {
+      if (!Array.isArray(remoteWishes)) return;
+      if (remoteWishes.length > 0 || wishes.length === 0) {
+        wishes = remoteWishes;
+        saveLocalWishes();
+        layoutLitStars();
+        updateStarCounter();
       }
-    }
-    window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
-    window.addEventListener('keydown', unlockAudioOnce, { once: true });
+    };
 
-    /*************************************************************************
-     * 8. INIT
-     *************************************************************************/
+    window.__constelleonApplyRemoteConfig = (cfg) => {
+      if (!cfg || typeof cfg !== 'object') return;
+      sharedConfig = { ...sharedConfig, ...cfg };
+      saveLocalConfig();
+    };
+
+    // Init
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('load', () => {
+    window.addEventListener('load', async () => {
       loadLocalConfig();
-      camera.targetX = Number(sharedConfig.defaultCamera?.x) || 0;
-      camera.targetY = Number(sharedConfig.defaultCamera?.y) || 0;
-      resizeCanvas();
-      loadData();
+      loadLocalWishes();
+      memories = await dbGetAllMemories();
       applyLanguage();
-      loadSavedBgMusic();
-      updateAudioIcons();
       updateCountdown();
       setInterval(updateCountdown, 1000);
+      resizeCanvas();
       requestAnimationFrame(render);
     });
   </script>
